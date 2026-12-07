@@ -134,7 +134,8 @@
         </div>
       </div>
       <div class="hero-img-box">
-        <img src="https://pexels.com" onerror="this.src=fallbackSvg" alt="Сонячні панелі для бізнесу">
+       <img id="heroImg" alt="Сонячні панелі для бізнесу">
+
         <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;">
           <span>📦 Хаб: Rzeszów, Polska</span>
           <span style="color:var(--success)">● В наявності 2 000+ шт.</span>
@@ -237,17 +238,18 @@
   <script>
     const RATE = 45;
     let curr = 'EUR', cat = 'all', q = '', cart = [];
-    const fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://w3.org" viewBox="0 0 600 380">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>
-        <rect width="600" height="380" fill="#e0f2fe"/><circle cx="510" cy="70" r="38" fill="#f59e0b"/>
-        <polygon points="140,90 460,90 500,300 100,300" fill="url(#g)" stroke="#ffffff" stroke-width="6"/>
-        <line x1="220" y1="90" x2="200" y2="300" stroke="#93c5fd" stroke-width="3"/><line x1="300" y1="90" x2="300" y2="300" stroke="#93c5fd" stroke-width="3"/>
-        <line x1="380" y1="90" x2="400" y2="300" stroke="#93c5fd" stroke-width="3"/><line x1="125" y1="160" x2="475" y2="160" stroke="#93c5fd" stroke-width="3"/>
-        <line x1="112" y1="230" x2="488" y2="230" stroke="#93c5fd" stroke-width="3"/>
-        <text x="300" y="348" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">SolarBridge Tier-1 PV Module</text>
-      </svg>`
-    );
+    const fallbackSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+  `<svg xmlns="http://w3.org" viewBox="0 0 600 380">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>
+    <rect width="600" height="380" fill="#e0f2fe"/><circle cx="510" cy="70" r="38" fill="#f59e0b"/>
+    <polygon points="140,90 460,90 500,300 100,300" fill="url(#g)" stroke="#ffffff" stroke-width="6"/>
+    <line x1="220" y1="90" x2="200" y2="300" stroke="#93c5fd" stroke-width="3"/><line x1="300" y1="90" x2="300" y2="300" stroke="#93c5fd" stroke-width="3"/>
+    <line x1="380" y1="90" x2="400" y2="300" stroke="#93c5fd" stroke-width="3"/><line x1="125" y1="160" x2="475" y2="160" stroke="#93c5fd" stroke-width="3"/>
+    <line x1="112" y1="230" x2="488" y2="230" stroke="#93c5fd" stroke-width="3"/>
+    <text x="300" y="348" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">SolarBridge Tier-1 PV Module</text>
+  </svg>`
+);
+
 
     const items = [
       { id: 1, brand: 'JA Solar', name: 'JA Solar DeepBlue 4.0 450W', cat: 'cafe', w: 450, eur: 140, eff: '22.5%', size: '1762×1134×30 мм', stock: '640 шт. (Жешув)', img: 'https://pexels.com', desc: 'Компактна панель N-Type для дахів кав’ярень та невеликих офісів.' },
@@ -368,7 +370,7 @@
       msg.textContent = `✅ Заявку для «${document.getElementById('compInp').value}» прийнято! Менеджер зв'яжеться за номером ${document.getElementById('phoneInp').value} та надішле рахунок.`;
       cart = []; updCart(); e.target.reset();
     };
-
+ document.getElementById('heroImg').src = makePanelImg(['#0284c7', '#1e3a8a'], 12, 'SolarBridge Tier-1', '550W–600W');
     draw(); updCalc(); updCart();
   </script>
 </body>
