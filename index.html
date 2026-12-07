@@ -1,128 +1,646 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>FieldBite UA — Outdoor Rations, Water Filters & Tactical Gear</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f6f4;color:#222;line-height:1.5}
-.top{background:#2c3a21;color:#e0e8d9;font-size:.82rem;padding:7px 5%;display:flex;justify-content:space-between;align-items:center}
-.top button{background:rgba(255,255,255,.15);border:none;color:#fff;padding:3px 9px;border-radius:3px;cursor:pointer;margin-left:5px}
-.top button.act{background:#e65100;font-weight:700}
-header{background:#fff;border-bottom:1px solid #dfe3df;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:99;box-shadow:0 2px 6px rgba(0,0,0,.04)}
-.logo{font-size:1.5rem;font-weight:900;color:#2c3a21;letter-spacing:.5px}.logo span{color:#e65100}
-.srch{flex-grow:1;max-width:450px;padding:10px 14px;border:1px solid #ccd2cc;border-radius:5px;font-size:.95rem}
-.cbtn{background:#e65100;color:#fff;border:none;padding:10px 18px;border-radius:5px;font-weight:700;cursor:pointer;white-space:nowrap}
-.banner{background:linear-gradient(90deg,#2c3a21,#475c36);color:#fff;padding:35px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-.banner h1{font-size:1.85rem;margin-bottom:8px}.banner p{color:#e4ece0;max-width:620px;font-size:.98rem}
-.main{max-width:1220px;margin:25px auto;padding:0 5%;display:grid;grid-template-columns:230px 1fr;gap:24px}
-.side{background:#fff;border:1px solid #dfe3df;border-radius:8px;padding:16px;height:fit-content}
-.side h3{font-size:1rem;margin-bottom:12px;color:#2c3a21;border-bottom:1px solid #eee;padding-bottom:8px}
-.cat-btn{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 10px;border-radius:5px;cursor:pointer;font-size:.92rem;color:#333;margin-bottom:4px}
-.cat-btn:hover,.cat-btn.act{background:#eef3ea;color:#2c3a21;font-weight:700}
-.toolbar{background:#fff;border:1px solid #dfe3df;border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.toolbar select{padding:7px 10px;border:1px solid #ccd2cc;border-radius:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid #dfe3df;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-.card:hover{box-shadow:0 6px 16px rgba(0,0,0,.08);transform:translateY(-2px)}
-.img-box{position:relative;height:175px;background:#eef1ee}
-.img-box img{width:100%;height:100%;object-fit:cover}
-.bdg{position:absolute;top:10px;left:10px;background:#e65100;color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:3px}
-.cbody{padding:14px;display:flex;flex-direction:column;flex-grow:1}
-.ctag{font-size:.74rem;color:#687568;text-transform:uppercase}.cttl{font-size:1rem;font-weight:700;margin:4px 0 6px;color:#1b221b}
-.cdsc{font-size:.83rem;color:#555;margin-bottom:10px;flex-grow:1}
-.cmeta{font-size:.78rem;color:#2c3a21;background:#eef3ea;padding:4px 8px;border-radius:4px;margin-bottom:12px;font-weight:600}
-.cft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:10px}
-.prc{font-size:1.2rem;font-weight:800;color:#2c3a21}.add{background:#4b6338;color:#fff;border:none;padding:8px 13px;border-radius:4px;cursor:pointer;font-weight:600}
-.add:hover{background:#e65100}
-.info{max-width:1220px;margin:30px auto;padding:0 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.ibox{background:#fff;border:1px solid #dfe3df;border-left:4px solid #4b6338;padding:20px;border-radius:6px}
-.ibox h3{margin-bottom:8px;color:#2c3a21;font-size:1.05rem}.ibox p{font-size:.88rem;color:#444}
-.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;justify-content:flex-end;z-index:200}
-.drw{background:#fff;width:100%;max-width:400px;height:100%;padding:22px;display:flex;flex-direction:column;overflow-y:auto}
-.citem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:.88rem}
-.citem button{background:#eef3ea;border:none;width:25px;height:25px;cursor:pointer;font-weight:700;border-radius:3px}
-.frm{margin-top:15px;display:flex;flex-direction:column;gap:9px;border-top:1px solid #eee;padding-top:14px}
-.frm input,.frm select{padding:9px;border:1px solid #ccc;border-radius:4px}
-footer{background:#222b1b;color:#cfd8c8;text-align:center;padding:24px 5%;margin-top:40px;font-size:.86rem}
-@media(max-width:768px){.main{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="top"><div>🇺🇦 Direct Export Ukraine → Poland & EU | HACCP & ISO 22000</div><div><button class="act" onclick="setL('en',this)">EN</button><button onclick="setL('pl',this)">PL</button></div></div>
-<header><div class="logo">FIELD<span>BITE</span> UA</div><input class="srch" id="q" placeholder="Search rations, water filters, heaters..." onkeyup="draw()"><button class="cbtn" onclick="tog()">🛒 <span data-i="cart">Cart</span> (<span id="cnt">0</span>)</button></header>
-<div class="banner"><div><h1 data-i="ht">Autonomous Rations, Water Filters & Survival Gear</h1><p data-i="hs">Ready-to-eat Ukrainian retort meals, WHO water purification tablets, and field gear for trekking, military & blackout emergencies.</p></div></div>
-<div class="main">
-<aside class="side"><h3 data-i="cats">Categories</h3>
-<button class="cat-btn act" onclick="flt('all',this)">All Equipment (8)</button>
-<button class="cat-btn" onclick="flt('meals',this)">🍲 Retort Meals (MRE)</button>
-<button class="cat-btn" onclick="flt('water',this)">💧 Water Purification</button>
-<button class="cat-btn" onclick="flt('gear',this)">🔥 Heaters & Kits</button>
-</aside>
-<section><div class="toolbar"><span id="res-count" style="font-weight:600;color:#444">Showing 8 items</span><select id="srt" onchange="draw()"><option value="def">Sort: Featured</option><option value="asc">Price: Low to High</option><option value="desc">Price: High to Low</option></select></div><div class="grid" id="grid"></div></section>
-</div>
-<div class="info">
-<div class="ibox"><h3>🇵🇱 Target Market: Poland</h3><p>Direct export to Warsaw, Krakow, Zakopane & nationwide via InPost Paczkomaty. Customer support in Polish, English, and Ukrainian.</p></div>
-<div class="ibox"><h3>🤝 B2C & B2B Cooperation</h3><p>Retail orders from 1 unit (BLIK, Stripe, PayPal) and B2B wholesale boxes (20 pcs, -25% discount) for outdoor shops and NGOs.</p></div>
-<div class="ibox"><h3>🛡️ EU Quality Standards</h3><p>Produced under ISO 22000 & HACCP standards with full EU TRACES NT veterinary/phytosanitary customs clearance.</p></div>
-</div>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarBridge UA — Імпорт сонячних панелей з Польщі для бізнесу</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --success: #10b981;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
 
-<div class="mod" id="mod" onclick="if(event.target===this)tog()"><div class="drw">
-<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:10px"><h3>Your Field Order</h3><button style="background:none;border:none;font-size:1.5rem;cursor:pointer" onclick="tog()">&times;</button></div>
-<div id="items" style="flex-grow:1"></div>
-<div class="frm">
-<div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem"><span>Total:</span><span id="tot">€0.00</span></div>
-<select id="otype"><option>B2C Retail — InPost Paczkomat / Courier</option><option>B2B Wholesale — Request Invoice (-25%)</option></select>
-<input id="cname" placeholder="Your Name or Company">
-<input id="cmail" placeholder="Email for tracking / invoice">
-<input id="ccity" placeholder="City / InPost Locker ID (e.g., WAW01A)">
-<button class="cbtn" style="width:100%" onclick="send()">Confirm Order</button>
-</div></div></div>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-<footer>
-<p>© Вероніка Стожок, 2026 | Contact: export@https://example.com | Warsaw / Kyiv</p>
-<p style="margin-top:5px"><em>Навчальний демонстраційний сайт (Educational Demo Website)</em></p>
-</footer>
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
 
-<script>
-const P=[
-{id:1,c:'meals',cl:'Retort Meal (350g)',b:'BESTSELLER',t:'Ukrainian Borscht with Beef',d:'Rich beetroot soup with tender beef & vegetables + flameless heater.',m:'480 kcal • 24 mo shelf life',p:5.50,bg:'#6d1b1b',ic:'🍲'},
-{id:2,c:'meals',cl:'Retort Meal (350g)',b:'HIGH ENERGY',t:'Carpathian Bograch Stew',d:'Hearty smoked pork & beef goulash with sweet paprika for cold mountains.',m:'610 kcal • 24 mo shelf life',p:5.80,bg:'#7a3312',ic:'🥩'},
-{id:3,c:'meals',cl:'Retort Meal (350g)',b:'PROTEIN MAX',t:'Buckwheat with Stewed Meat',d:'Slow-cooked whole buckwheat with pork and onions. Eat hot or cold.',m:'590 kcal • 24 mo shelf life',p:5.20,bg:'#4e3b26',ic:'🍛'},
-{id:4,c:'water',cl:'Water Purification',b:'WHO STANDARD',t:'AquaSafe Chlorine Tablets (50 pcs)',d:'Purifies up to 100L of river or rainwater from viruses and bacteria.',m:'100L capacity • Weight: 35g',p:8.90,bg:'#104c6b',ic:'💊'},
-{id:5,c:'water',cl:'Water Filtration',b:'0.1 MICRON',t:'Tactical Hollow-Fiber Straw Filter',d:'Personal emergency water filter membrane for streams and bottles.',m:'1,500L lifespan • Weight: 65g',p:16.50,bg:'#0d5c63',ic:'💧'},
-{id:6,c:'gear',cl:'No-Fire Heating',b:'BLACKOUT KIT',t:'Flameless Ration Heaters (Pack of 5)',d:'Chemical heating pads activated by 50 ml of water. Zero smoke or flame.',m:'Heats to 75°C • Safe indoors',p:6.00,bg:'#8c2f10',ic:'🔥'},
-{id:7,c:'gear',cl:'Emergency Kit',b:'72H RATION',t:'72-Hour Blackout & Trekking Box',d:'6 retort meals, 6 flameless heaters, 20 water tablets & energy bars.',m:'4,200 kcal • Waterproof box',p:34.00,bg:'#2e3b23',ic:'🎒'},
-{id:8,c:'meals',cl:'Energy Snack',b:'NO SUGAR',t:'Freeze-Dried Berry & Nut Bar (3x60g)',d:'High-calorie bar with Ukrainian wild blueberries and walnuts.',m:'780 kcal/pack • Ultralight',p:4.50,bg:'#4a2545',ic:'🍫'}
-];
-let C=[],cat='all';
-function draw(){
-const g=document.getElementById('grid'),q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('srt').value;
-let list=P.filter(x=>(cat==='all'||x.c===cat)&&(x.t.toLowerCase().includes(q)||x.d.toLowerCase().includes(q)));
-if(s==='asc')list.sort((a,b)=>a.p-b.p);
-if(s==='desc')list.sort((a,b)=>b.p-a.p);
-document.getElementById('res-count').textContent='Showing '+list.length+' items';
-g.innerHTML=list.map(x=>'<div class="card"><div class="img-box" style="background:'+x.bg+';display:flex;align-items:center;justify-content:center;font-size:4.5rem;"><span class="bdg">'+x.b+'</span>'+x.ic+'</div><div class="cbody"><div class="ctag">'+x.cl+'</div><div class="cttl">'+x.t+'</div><div class="cdsc">'+x.d+'</div><div class="cmeta">'+x.m+'</div><div class="cft"><span class="prc">€'+x.p.toFixed(2)+'</span><button class="add" onclick="add('+x.id+')">+ Add to Cart</button></div></div></div>').join('');
-}
-function flt(c,b){cat=c;document.querySelectorAll('.cat-btn').forEach(e=>e.classList.remove('act'));b.classList.add('act');draw();}
-function add(id){const x=P.find(e=>e.id===id),ex=C.find(e=>e.id===id);ex?ex.q++:C.push({...x,q:1});upd();}
-function chg(id,d){const i=C.findIndex(e=>e.id===id);if(i>-1){C[i].q+=d;if(C[i].q<=0)C.splice(i,1);upd();}}
-function upd(){
-document.getElementById('cnt').textContent=C.reduce((s,i)=>s+i.q,0);
-document.getElementById('tot').textContent='€'+C.reduce((s,i)=>s+i.p*i.q,0).toFixed(2);
-document.getElementById('items').innerHTML=C.length?C.map(i=>'<div class="citem"><div><strong>'+i.t+'</strong><br><span style="color:#666">€'+i.p.toFixed(2)+' × '+i.q+'</span></div><div><button onclick="chg('+i.id+',-1)">-</button> '+i.q+' <button onclick="chg('+i.id+',1)">+</button></div></div>').join(''):'<p style="color:#777">Your cart is empty.</p>';
-}
-function tog(){const m=document.getElementById('mod');m.style.display=m.style.display==='flex'?'none':'flex';}
-function send(){
-const n=document.getElementById('cname').value.trim(),e=document.getElementById('cmail').value.trim();
-if(!C.length)return alert('Cart is empty!');
-if(!n||!e)return alert('Please enter your name and email.');
-alert('Thank you, '+n+'! Order ('+document.getElementById('tot').textContent+') confirmed. Details sent to '+e);
-C=[];upd();tog();
-}
-const T={en:{cart:'Cart',ht:'Autonomous Rations, Water Filters & Survival Gear',hs:'Ready-to-eat Ukrainian retort meals, WHO water purification tablets, and field gear for trekking, military & blackout emergencies.',cats:'Categories'},pl:{cart:'Koszyk',ht:'Autonomiczne Racje Żywnościowe, Filtry Wody i Sprzęt Outdoor',hs:'Gotowe ukraińskie dania retortowe, tabletki do uzdatniania wody i sprzęt survivalowy na wyprawy oraz sytuacje awaryjne.',cats:'Kategorie'}};
-function setL(l,b){document.querySelectorAll('.top button').forEach(e=>e.classList.remove('act'));b.classList.add('act');document.querySelectorAll('[data-i]').forEach(e=>{if(T[l][e.dataset.i])e.textContent=T[l][e.dataset.i];});}
-draw();upd();
-</script>
-</body>
-</html>
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .currency-toggle {
+      display: flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .currency-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .currency-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--primary-hover); }
+    .cart-count {
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Первый экран (Hero) */
+    .hero {
+      padding: 56px 0 48px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: #92400e;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      padding: 14px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .stat-box {
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+    .stat-box span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .hero-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 16px;
+    }
+    .route-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Общие секции */
+    section { padding: 64px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-sub { color: var(--text-muted); max-width: 620px; }
+
+    /* Фильтры каталога */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-input {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-width: 260px;
+      font-size: 0.95rem;
+      background: var(--surface);
+    }
+
+    /* Карточки товаров */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-img-wrap {
+      position: relative;
+      height: 205px;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .stock-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #065f46;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .product-brand {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .product-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .product-title:hover { color: var(--primary); }
+    .specs-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .specs-mini span {
+      background: var(--surface-soft);
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .product-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price-block strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .price-block small {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .card-actions { display: flex; gap: 8px; }
+    .btn-sm {
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .btn-sm-primary {
+      background: var(--primary);
+      color: #fff;
+  <section id="logistics">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Как работает импорт из Польши в Украину</h2>
+          <p class="section-sub">Прозрачная B2B-схема поставки для ФЛП и ООО с полным пакетом бухгалтерских и таможенных документов.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Резерв на складе в Польше</h3>
+          <p style="color:var(--text-muted); margin-top:8px;">Фиксируем объем и цену в EUR на нашем хабе в Жешуве или Варшаве без ожидания морского фрахта из Азии.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Таможенное оформление</h3>
+          <p style="color:var(--text-muted); margin-top:8px;">Оформляем экспортную декларацию EX-1 и импорт в Украину по коду УКТЗЕД 854143 (0% пошлина и 0% НДС).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Доставка 5–7 дней</h3>
+          <p style="color:var(--text-muted); margin-top:8px;">Доставляем паллеты на ваш объект в любой регион Украины или на наш распределительный склад.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Безналичный расчет и гарантия</h3>
+          <p style="color:var(--text-muted); margin-top:8px;">Оплата по счету с договором, предоставление сертификатов соответствия ЕС и заводской гарантии 12–25 лет.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong style="color:#fff; font-size:1.1rem;">☀ SolarBridge UA</strong>
+        <p style="margin-top:6px;">Прямой B2B-импорт солнечных панелей из Польши для украинского малого бизнеса.</p>
+      </div>
+      <div>
+        <p>Склад ЕС: Rzeszów, ul. Przemysłowa, Polska</p>
+        <p>Офис в Украине: Киев / Львов • B2B отдел: +38 (067) 555-01-94</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно подробного просмотра товара -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <button class="close-modal" id="closeProductModal">×</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно корзины и оформления B2B-заказа -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <button class="close-modal" id="closeCartModal">×</button>
+      <h2 style="font-size:1.5rem; margin-bottom:6px;">Ваш B2B-заказ</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">Оптовая поставка со склада в Польше (УКТЗЕД 854143 — без НДС и пошлины)</p>
+      
+      <div id="cartItemsList"></div>
+      
+      <div id="cartSummary" style="margin-top:16px; padding-top:14px; border-top:2px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:600;">Итого к оплате:</span>
+        <strong id="cartTotal" style="font-size:1.4rem; color:var(--primary);">0 €</strong>
+      </div>
+
+      <form id="checkoutForm" style="margin-top:20px; display:grid; gap:12px;">
+        <input type="text" id="companyName" placeholder="Название предприятия или ФЛП (ЕГРПОУ)" required>
+        <input type="tel" id="clientPhone" placeholder="Контактный телефон (+380...)" required>
+        <button type="submit" class="btn-primary" style="width:100%">Сформировать счет-фактуру и забронировать</button>
+      </form>
+      <div id="orderSuccess" style="display:none; background:#ecfdf5; color:#065f46; padding:16px; border-radius:12px; margin-top:16px; font-weight:600;"></div>
+    </div>
+  </div>
+
+  <script>
+    const EUR_TO_UAH = 45;
+    let currentCurrency = 'EUR';
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let cart = [];
+
+    const products = [
+      {
+        id: 1,
+        brand: 'JA Solar',
+        name: 'JA Solar DeepBlue 4.0 450W N-Type',
+        category: 'cafe',
+        power: 450,
+        priceEur: 140,
+        efficiency: '22.5%',
+        warranty: '12 лет продукт / 30 лет мощность',
+        size: '1762 × 1134 × 30 мм',
+        weight: '21.5 кг',
+        stock: 'В наличии: 640 шт. (Жешув)',
+        img: 'https://unsplash.com',
+        desc: 'Компактная и высокоэффективная монокристаллическая панель N-Type для ограниченных крыш кофеен, пекарен и небольших офисов.'
+      },
+      {
+        id: 2,
+        brand: 'Longi Solar',
+        name: 'LONGi Hi-MO 6 Explorer 475W',
+        category: 'cafe',
+        power: 475,
+        priceEur: 146,
+        efficiency: '22.3%',
+        warranty: '15 лет продукт / 25 лет мощность',
+        size: '1903 × 1134 × 30 мм',
+        weight: '22.6 кг',
+        stock: 'В наличии: 420 шт. (Варшава)',
+        img: 'https://unsplash.com',
+        desc: 'Эстетичный черный модуль с технологией HPBC, обеспечивающий повышенную выработку в пасмурную погоду.'
+      },
+      {
+        id: 3,
+        brand: 'Jinko Solar',
+        name: 'Jinko Tiger Neo 550W Monocrystalline',
+        category: 'shop',
+        power: 550,
+        priceEur: 150,
+        efficiency: '21.3%',
+        warranty: '12 лет продукт / 30 лет мощность',
+        size: '2278 × 1134 × 35 мм',
+        weight: '28.0 кг',
+        stock: 'Хит B2B: 980 шт. (Жешув)',
+        img: 'https://unsplash.com',
+        desc: 'Оптимальное решение для магазинов, автосервисов и мини-маркетов. Базовая модель для быстрого возврата инвестиций.'
+      },
+      {
+        id: 4,
+        brand: 'Trina Solar',
+        name: 'Trina Vertex S+ 505W Dual Glass',
+        category: 'shop',
+        power: 505,
+        priceEur: 148,
+        efficiency: '22.0%',
+        warranty: '25 лет продукт / 30 лет мощность',
+        size: '1961 × 1134 × 30 мм',
+        weight: '23.5 кг',
+        stock: 'В наличии: 510 шт. (Люблин)',
+        img: 'https://unsplash.com',
+        desc: 'Двухстекольная конструкция (Glass-Glass) с повышенной устойчивостью к снеговым нагрузкам и деградации.'
+      },
+      {
+        id: 5,
+        brand: 'Canadian Solar',
+        name: 'Canadian Solar HiKu7 600W Bifacial',
+        category: 'warehouse',
+        power: 600,
+        priceEur: 168,
+        efficiency: '21.7%',
+        warranty: '12 лет продукт / 30 лет мощность',
+        size: '2172 × 1303 × 35 мм',
+        weight: '31.0 кг',
+        stock: 'В наличии: 350 шт. (Жешув)',
+        img: 'https://unsplash.com',
+        desc: 'Промышленный двусторонний модуль высокой мощности для крыш складов, ангаров и производственных цехов.'
+      },
+      {
+        id: 6,
+        brand: 'Risen Energy',
+        name: 'Risen Titan S 585W Half-Cell',
+        category: 'warehouse',
+        power: 585,
+        priceEur: 162,
+        efficiency: '21.5%',
+        warranty: '12 лет продукт / 25 лет мощность',
+        size: '2384 × 1096 × 35 мм',
+        weight: '29.5 кг',
+        stock: 'В наличии: 490 шт. (Варшава)',
+        img: 'https://unsplash.com',
+        desc: 'Надежная коммерческая панель с низким температурным коэффициентом потерь для максимальной генерации летом.'
+      }
+    ];
+
+    function formatPrice(eurAmount) {
+      if (currentCurrency === 'EUR') {
+        return `${eurAmount.toLocaleString('ru-RU')} €`;
+      }
+      return `${Math.round(eurAmount * EUR_TO_UAH).toLocaleString('ru-RU')} ₴`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const filtered = products.filter(p => {
+        const matchesCat = currentFilter === 'all' || p.category === currentFilter;
+        const matchesQuery = p.name.toLowerCase().includes(searchQuery) ||
+                             p.brand.toLowerCase().includes(searchQuery) ||
+                             String(p.power).includes(searchQuery);
+        return matchesCat && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted); grid-column:1/-1;">По вашему запросу панелей не найдено. Попробуйте сбросить фильтр.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-card">
+          <div class="product-img-wrap" onclick="openProductModal(${p.id})">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+            <span class="stock-tag">${p.stock}</span>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">${p.brand}</div>
+            <h3 class="product-title" onclick="openProductModal(${p.id})">${p.name}</h3>
+            <div class="specs-mini">
+              <span>⚡ ${p.power} Вт</span>
+              <span>📈 КПД ${p.efficiency}</span>
+              <span>🇪🇺 Склад Польша</span>
+            </div>
+            <div class="product-footer">
+              <div class="price-block">
+                <strong>${formatPrice(p.priceEur)}</strong>
+                <small>за 1 модуль (0% НДС)</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn-sm" onclick="openProductModal(${p.id})">Обзор</button>
+                <button class="btn-sm btn-sm-primary" onclick="addToCart(${p.id}, 1)">+ Купить</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="modal-product-grid">
+          <img src="${p.img}" alt="${p.name}">
+          <div>
