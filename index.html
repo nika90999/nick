@@ -4,643 +4,219 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SolarBridge UA — Імпорт сонячних панелей з Польщі для бізнесу</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --accent: #f59e0b;
-      --accent-soft: #fef3c7;
-      --success: #10b981;
-      --border: #e2e8f0;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-      --radius: 16px;
+      --bg: #f8fafc; --surface: #ffffff; --soft: #f1f5f9;
+      --text: #0f172a; --muted: #475569; --primary: #0284c7;
+      --primary-dark: #0369a1; --accent: #f59e0b; --success: #10b981;
+      --border: #e2e8f0; --shadow: 0 8px 20px rgba(15,23,42,0.06);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .logo { font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .curr-wrap { display: flex; background: var(--soft); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+    .curr-btn { border: none; background: transparent; padding: 5px 9px; font-weight: 600; font-size: 0.82rem; border-radius: 6px; cursor: pointer; color: var(--muted); }
+    .curr-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+    .cart-btn { background: var(--primary); color: #fff; border: none; padding: 9px 14px; border-radius: 9px; font-weight: 600; cursor: pointer; }
+    .badge-cnt { background: var(--accent); color: #000; padding: 1px 6px; border-radius: 99px; font-size: 0.78rem; font-weight: 800; margin-left: 4px; }
 
-    /* Навигация */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 74px;
-      gap: 16px;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .logo-badge {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24);
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 1.1rem;
-    }
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--primary); }
+    .hero { padding: 48px 0; background: linear-gradient(180deg, #fff 0%, #f0f9ff 100%); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    .pill { display: inline-block; background: #fef3c7; color: #92400e; font-weight: 600; font-size: 0.84rem; padding: 5px 12px; border-radius: 99px; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: var(--muted); margin-bottom: 22px; font-size: 1.03rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn { padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; font-size: 0.95rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat { background: #fff; padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
+    .stat strong { display: block; color: var(--primary); font-size: 1.2rem; }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+    .hero-img-box { background: #fff; padding: 14px; border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .hero-img-box img { width: 100%; height: 270px; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 10px; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .currency-toggle {
-      display: flex;
-      background: var(--surface-soft);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .currency-btn {
-      border: none;
-      background: transparent;
-      padding: 5px 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 7px;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-    .currency-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-    .cart-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.2s;
-    }
-    .cart-btn:hover { background: var(--primary-hover); }
-    .cart-count {
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
+    section { padding: 52px 0; }
+    h2 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 9px; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .search { padding: 9px 14px; border: 1px solid var(--border); border-radius: 9px; min-width: 240px; }
 
-    /* Первый экран (Hero) */
-    .hero {
-      padding: 56px 0 48px;
-      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-soft);
-      color: #92400e;
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(2rem, 3.6vw, 3rem);
-      line-height: 1.15;
-      font-weight: 800;
-      margin-bottom: 18px;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      max-width: 580px;
-    }
-    .hero-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 24px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: transform 0.15s, background 0.2s;
-    }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      padding: 14px 24px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 1rem;
-    }
-    .btn-outline:hover { background: var(--surface-soft); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+    .card-img { position: relative; height: 190px; background: #e2e8f0; cursor: pointer; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stock { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.95); color: #065f46; font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .brand { font-size: 0.78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; }
+    .title { font-size: 1.05rem; font-weight: 700; margin: 4px 0 10px; cursor: pointer; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tags span { background: var(--soft); font-size: 0.78rem; padding: 3px 8px; border-radius: 5px; color: var(--muted); }
+    .card-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .price strong { display: block; font-size: 1.18rem; }
+    .price small { font-size: 0.75rem; color: var(--muted); }
+    .btn-sm { padding: 7px 11px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; border: 1px solid var(--border); background: #fff; }
+    .btn-sm-blue { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .stat-box {
-      background: var(--surface);
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-    .stat-box strong {
-      display: block;
-      font-size: 1.35rem;
-      color: var(--primary);
-    }
-    .stat-box span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    .calc-wrap { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; background: var(--bg); padding: 24px; border-radius: 16px; border: 1px solid var(--border); }
+    .field { margin-bottom: 16px; }
+    .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+    select, input[type="range"], input[type="text"], input[type="tel"] { width: 100%; }
+    select, input[type="text"], input[type="tel"] { padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+    .res-box { background: #fff; padding: 20px; border-radius: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+    .res-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .res-item { background: var(--soft); padding: 12px; border-radius: 10px; }
+    .res-item span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .res-item strong { font-size: 1.15rem; }
 
-    .hero-card {
-      background: var(--surface);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-    .hero-card img {
-      width: 100%;
-      height: 310px;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-      margin-bottom: 16px;
-    }
-    .route-badge {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-soft);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .step { background: #fff; padding: 20px; border-radius: 14px; border: 1px solid var(--border); }
+    .step-n { width: 30px; height: 30px; background: #e0f2fe; color: var(--primary); font-weight: 800; border-radius: 8px; display: grid; place-items: center; margin-bottom: 10px; }
 
-    /* Общие секции */
-    section { padding: 64px 0; }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    h2 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .section-sub { color: var(--text-muted); max-width: 620px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; max-width: 640px; width: 100%; border-radius: 16px; padding: 24px; max-height: 90vh; overflow-y: auto; position: relative; }
+    .close-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--soft); font-size: 1.2rem; cursor: pointer; }
+    .m-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; }
+    .m-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
+    td { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    td:last-child { font-weight: 600; text-align: right; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px; }
+    .q-btn { width: 26px; height: 26px; border: 1px solid var(--border); background: var(--soft); border-radius: 6px; cursor: pointer; font-weight: 700; }
+    footer { background: #0f172a; color: #cbd5e1; padding: 32px 0; font-size: 0.9rem; }
+    @media (max-width: 820px) { .hero-grid, .calc-grid, .m-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">☀ SolarBridge <span style="color:var(--primary)">UA</span></a>
+      <ul class="nav-links">
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#calculator">Калькулятор</a></li>
+        <li><a href="#logistics">Імпорт з Польщі</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="curr-wrap">
+          <button class="curr-btn active" data-curr="EUR">EUR €</button>
+          <button class="curr-btn" data-curr="UAH">UAH ₴</button>
+        </div>
+        <button class="cart-btn" id="openCart">🛒 Кошик <span class="badge-cnt" id="cartCnt">0</span></button>
+      </div>
+    </div>
+  </header>
 
-    /* Фильтры каталога */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-    .filter-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .search-input {
-      padding: 10px 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      min-width: 260px;
-      font-size: 0.95rem;
-      background: var(--surface);
-    }
-
-    /* Карточки товаров */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s;
-    }
-    .product-card:hover { transform: translateY(-4px); }
-    .product-img-wrap {
-      position: relative;
-      height: 205px;
-      background: #e2e8f0;
-      cursor: pointer;
-    }
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .stock-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(255, 255, 255, 0.95);
-      color: #065f46;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-    }
-    .product-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-    .product-brand {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    .product-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-    .product-title:hover { color: var(--primary); }
-    .specs-mini {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .specs-mini span {
-      background: var(--surface-soft);
-      font-size: 0.8rem;
-      padding: 4px 9px;
-      border-radius: 6px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    .product-footer {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .price-block strong {
-      display: block;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-    .price-block small {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-    }
-    .card-actions { display: flex; gap: 8px; }
-    .btn-sm {
-      padding: 9px 13px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .btn-sm-primary {
-      background: var(--primary);
-      color: #fff;
-  <section id="logistics">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>Как работает импорт из Польши в Украину</h2>
-          <p class="section-sub">Прозрачная B2B-схема поставки для ФЛП и ООО с полным пакетом бухгалтерских и таможенных документов.</p>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">🇵🇱 Склад Польща (Жешув / Варшава) → 🇺🇦 Доставка в Україну</div>
+                <h1>Сонячні панелі з Польщі для українського малого бізнесу</h1>
+        <p>Прямий B2B-імпорт модулів Tier-1 для кав'ярень, пекарень, СТО та магазинів. Без мита та ПДВ (УКТЗЕД 854143), поставка за 5–7 днів.</p>
+        <div class="btns">
+          <a href="#catalog" class="btn btn-primary">Перейти до каталогу</a>
+          <a href="#calculator" class="btn btn-outline">Розрахувати станцію</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>5–7 днів</strong><span>Доставка з Польщі</span></div>
+          <div class="stat"><strong>0% ПДВ</strong><span>Пільгове розмитнення</span></div>
+          <div class="stat"><strong>від 140 €</strong><span>Оптова ціна Tier-1</span></div>
         </div>
       </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>Резерв на складе в Польше</h3>
-          <p style="color:var(--text-muted); margin-top:8px;">Фиксируем объем и цену в EUR на нашем хабе в Жешуве или Варшаве без ожидания морского фрахта из Азии.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>Таможенное оформление</h3>
-          <p style="color:var(--text-muted); margin-top:8px;">Оформляем экспортную декларацию EX-1 и импорт в Украину по коду УКТЗЕД 854143 (0% пошлина и 0% НДС).</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>Доставка 5–7 дней</h3>
-          <p style="color:var(--text-muted); margin-top:8px;">Доставляем паллеты на ваш объект в любой регион Украины или на наш распределительный склад.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">4</div>
-          <h3>Безналичный расчет и гарантия</h3>
-          <p style="color:var(--text-muted); margin-top:8px;">Оплата по счету с договором, предоставление сертификатов соответствия ЕС и заводской гарантии 12–25 лет.</p>
+      <div class="hero-img-box">
+        <img src="https://unsplash.com" alt="Сонячні панелі для бізнесу">
+        <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;">
+          <span>📦 Хаб: Rzeszów, Polska</span>
+          <span style="color:var(--success)">● В наявності 2 000+ шт.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="container footer-flex">
-      <div>
-        <strong style="color:#fff; font-size:1.1rem;">☀ SolarBridge UA</strong>
-        <p style="margin-top:6px;">Прямой B2B-импорт солнечных панелей из Польши для украинского малого бизнеса.</p>
+  <section id="catalog">
+    <div class="container">
+      <h2>Каталог сонячних панелей</h2>
+      <p class="sub">Натисніть на картку для перегляду характеристик або додайте модулі до B2B-замовлення.</p>
+      <div class="controls">
+        <div class="tabs">
+          <button class="tab-btn active" data-cat="all">Усі моделі</button>
+          <button class="tab-btn" data-cat="cafe">Кав'ярні та офіси (450–480 Вт)</button>
+          <button class="tab-btn" data-cat="shop">Магазини та СТО (500–550 Вт)</button>
+          <button class="tab-btn" data-cat="warehouse">Склади та цехи (580+ Вт)</button>
+        </div>
+        <input type="text" id="searchInp" class="search" placeholder="Пошук бренду або потужності...">
       </div>
-      <div>
-        <p>Склад ЕС: Rzeszów, ul. Przemysłowa, Polska</p>
-        <p>Офис в Украине: Киев / Львов • B2B отдел: +38 (067) 555-01-94</p>
-      </div>
+      <div class="grid" id="grid"></div>
     </div>
-  </footer>
+  </section>
 
-  <!-- Модальное окно подробного просмотра товара -->
-  <div class="modal-backdrop" id="productModal">
-    <div class="modal">
-      <button class="close-modal" id="closeProductModal">×</button>
-      <div id="productModalContent"></div>
-    </div>
-  </div>
-
-  <!-- Модальное окно корзины и оформления B2B-заказа -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal">
-      <button class="close-modal" id="closeCartModal">×</button>
-      <h2 style="font-size:1.5rem; margin-bottom:6px;">Ваш B2B-заказ</h2>
-      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">Оптовая поставка со склада в Польше (УКТЗЕД 854143 — без НДС и пошлины)</p>
-      
-      <div id="cartItemsList"></div>
-      
-      <div id="cartSummary" style="margin-top:16px; padding-top:14px; border-top:2px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-weight:600;">Итого к оплате:</span>
-        <strong id="cartTotal" style="font-size:1.4rem; color:var(--primary);">0 €</strong>
-      </div>
-
-      <form id="checkoutForm" style="margin-top:20px; display:grid; gap:12px;">
-        <input type="text" id="companyName" placeholder="Название предприятия или ФЛП (ЕГРПОУ)" required>
-        <input type="tel" id="clientPhone" placeholder="Контактный телефон (+380...)" required>
-        <button type="submit" class="btn-primary" style="width:100%">Сформировать счет-фактуру и забронировать</button>
-      </form>
-      <div id="orderSuccess" style="display:none; background:#ecfdf5; color:#065f46; padding:16px; border-radius:12px; margin-top:16px; font-weight:600;"></div>
-    </div>
-  </div>
-
-  <script>
-    const EUR_TO_UAH = 45;
-    let currentCurrency = 'EUR';
-    let currentFilter = 'all';
-    let searchQuery = '';
-    let cart = [];
-
-    const products = [
-      {
-        id: 1,
-        brand: 'JA Solar',
-        name: 'JA Solar DeepBlue 4.0 450W N-Type',
-        category: 'cafe',
-        power: 450,
-        priceEur: 140,
-        efficiency: '22.5%',
-        warranty: '12 лет продукт / 30 лет мощность',
-        size: '1762 × 1134 × 30 мм',
-        weight: '21.5 кг',
-        stock: 'В наличии: 640 шт. (Жешув)',
-        img: 'https://unsplash.com',
-        desc: 'Компактная и высокоэффективная монокристаллическая панель N-Type для ограниченных крыш кофеен, пекарен и небольших офисов.'
-      },
-      {
-        id: 2,
-        brand: 'Longi Solar',
-        name: 'LONGi Hi-MO 6 Explorer 475W',
-        category: 'cafe',
-        power: 475,
-        priceEur: 146,
-        efficiency: '22.3%',
-        warranty: '15 лет продукт / 25 лет мощность',
-        size: '1903 × 1134 × 30 мм',
-        weight: '22.6 кг',
-        stock: 'В наличии: 420 шт. (Варшава)',
-        img: 'https://unsplash.com',
-        desc: 'Эстетичный черный модуль с технологией HPBC, обеспечивающий повышенную выработку в пасмурную погоду.'
-      },
-      {
-        id: 3,
-        brand: 'Jinko Solar',
-        name: 'Jinko Tiger Neo 550W Monocrystalline',
-        category: 'shop',
-        power: 550,
-        priceEur: 150,
-        efficiency: '21.3%',
-        warranty: '12 лет продукт / 30 лет мощность',
-        size: '2278 × 1134 × 35 мм',
-        weight: '28.0 кг',
-        stock: 'Хит B2B: 980 шт. (Жешув)',
-        img: 'https://unsplash.com',
-        desc: 'Оптимальное решение для магазинов, автосервисов и мини-маркетов. Базовая модель для быстрого возврата инвестиций.'
-      },
-      {
-        id: 4,
-        brand: 'Trina Solar',
-        name: 'Trina Vertex S+ 505W Dual Glass',
-        category: 'shop',
-        power: 505,
-        priceEur: 148,
-        efficiency: '22.0%',
-        warranty: '25 лет продукт / 30 лет мощность',
-        size: '1961 × 1134 × 30 мм',
-        weight: '23.5 кг',
-        stock: 'В наличии: 510 шт. (Люблин)',
-        img: 'https://unsplash.com',
-        desc: 'Двухстекольная конструкция (Glass-Glass) с повышенной устойчивостью к снеговым нагрузкам и деградации.'
-      },
-      {
-        id: 5,
-        brand: 'Canadian Solar',
-        name: 'Canadian Solar HiKu7 600W Bifacial',
-        category: 'warehouse',
-        power: 600,
-        priceEur: 168,
-        efficiency: '21.7%',
-        warranty: '12 лет продукт / 30 лет мощность',
-        size: '2172 × 1303 × 35 мм',
-        weight: '31.0 кг',
-        stock: 'В наличии: 350 шт. (Жешув)',
-        img: 'https://unsplash.com',
-        desc: 'Промышленный двусторонний модуль высокой мощности для крыш складов, ангаров и производственных цехов.'
-      },
-      {
-        id: 6,
-        brand: 'Risen Energy',
-        name: 'Risen Titan S 585W Half-Cell',
-        category: 'warehouse',
-        power: 585,
-        priceEur: 162,
-        efficiency: '21.5%',
-        warranty: '12 лет продукт / 25 лет мощность',
-        size: '2384 × 1096 × 35 мм',
-        weight: '29.5 кг',
-        stock: 'В наличии: 490 шт. (Варшава)',
-        img: 'https://unsplash.com',
-        desc: 'Надежная коммерческая панель с низким температурным коэффициентом потерь для максимальной генерации летом.'
-      }
-    ];
-
-    function formatPrice(eurAmount) {
-      if (currentCurrency === 'EUR') {
-        return `${eurAmount.toLocaleString('ru-RU')} €`;
-      }
-      return `${Math.round(eurAmount * EUR_TO_UAH).toLocaleString('ru-RU')} ₴`;
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const filtered = products.filter(p => {
-        const matchesCat = currentFilter === 'all' || p.category === currentFilter;
-        const matchesQuery = p.name.toLowerCase().includes(searchQuery) ||
-                             p.brand.toLowerCase().includes(searchQuery) ||
-                             String(p.power).includes(searchQuery);
-        return matchesCat && matchesQuery;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = '<p style="color:var(--text-muted); grid-column:1/-1;">По вашему запросу панелей не найдено. Попробуйте сбросить фильтр.</p>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
-        <article class="product-card">
-          <div class="product-img-wrap" onclick="openProductModal(${p.id})">
-            <img src="${p.img}" alt="${p.name}" loading="lazy">
-            <span class="stock-tag">${p.stock}</span>
+  <section id="calculator" class="calc-wrap">
+    <div class="container">
+      <h2>Калькулятор СЕС для підприємства</h2>
+      <p class="sub">Розрахуйте потужність, вартість комплекту панелей та термін окупності.</p>
+      <div class="calc-grid">
+        <div>
+          <div class="field">
+            <label>Тип бізнесу</label>
+            <select id="bizSel">
+              <option value="12">Кав'ярня / пекарня (~6 кВт)</option>
+              <option value="20" selected>Магазин / СТО (~11 кВт)</option>
+              <option value="36">Склад / виробництво (~20 кВт)</option>
+            </select>
           </div>
-          <div class="product-body">
-            <div class="product-brand">${p.brand}</div>
-            <h3 class="product-title" onclick="openProductModal(${p.id})">${p.name}</h3>
-            <div class="specs-mini">
-              <span>⚡ ${p.power} Вт</span>
-              <span>📈 КПД ${p.efficiency}</span>
-              <span>🇪🇺 Склад Польша</span>
-            </div>
-            <div class="product-footer">
-              <div class="price-block">
-                <strong>${formatPrice(p.priceEur)}</strong>
-                <small>за 1 модуль (0% НДС)</small>
-              </div>
-              <div class="card-actions">
-                <button class="btn-sm" onclick="openProductModal(${p.id})">Обзор</button>
-                <button class="btn-sm btn-sm-primary" onclick="addToCart(${p.id}, 1)">+ Купить</button>
-              </div>
-            </div>
+          <div class="field">
+            <label><span>Кількість панелей (550 Вт):</span><strong id="cntLbl" style="color:var(--primary)">20 шт.</strong></label>
+            <input type="range" id="cntRng" min="6" max="60" value="20" step="2">
           </div>
-        </article>
-      `).join('');
-    }
+          <div class="field">
+            <label><span>Тариф на електроенергію (грн/кВт·год):</span><strong id="tarLbl">8.5 грн</strong></label>
+            <input type="range" id="tarRng" min="6" max="12" value="8.5" step="0.5">
+          </div>
+        </div>
+        <div class="res-box">
+          <div class="res-items">
+            <div class="res-item"><span>Потужність</span><strong id="rPow">11.0 кВт</strong></div>
+            <div class="res-item"><span>Вартість панелей</span><strong id="rCost">3 000 €</strong></div>
+            <div class="res-item"><span>Річна генерація</span><strong id="rGen">~12 100 кВт·год</strong></div>
+            <div class="res-item"><span>Окупність</span><strong id="rPay" style="color:var(--success)">~1.4 року</strong></div>
+          </div>
+          <button class="btn btn-primary" id="addCalcBtn" style="width:100%">Додати комплект у кошик</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    function openProductModal(id) {
-      const p = products.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById('productModalContent').innerHTML = `
-        <div class="modal-product-grid">
-          <img src="${p.img}" alt="${p.name}">
-          <div>
+  <section id="logistics">
+    <div class="container">
+      <h2>Етапи імпорту з Польщі</h2>
+      <p class="sub">Працюємо офіційно з ФОП та ТОВ за безготівковим розрахунком.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3>Резерв у Польщі</h3><p style="color:var(--muted);font-size:0.9rem;">Фіксуємо ціну в EUR та кількість палет на складі в Жешуві.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Митне оформлення</h3><p style="color:var(--muted);font-size:0.9rem;">Оформлюємо EX-1 та імпорт за кодом УКТЗЕД 854143 (0% мито та ПДВ).</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Доставка 5–7 днів</h3><p style="color:var(--muted);font-size:0.9rem;">Пряма доставка на ваш об'єкт або склад в Україні.</p></div>
+        <div class="step"><div class="step-n">4</div><h3>Гарантія та документи</h3><p style="color:var(--muted);font-size:0.9rem;">Надаємо видаткові накладні, сертифікати ЄС та гарантію 12–25 років.</p></div>
+      </div>
+    </div>
+  </section>
+const msg = document.getElementById('okMsg');
+      msg.style.display = 'block';
+      msg.textContent = `✅ Заявку для «${document.getElementById('compInp').value}» прийнято! Менеджер зв'яжеться за номером ${document.getElementById('phoneInp').value} та надішле рахунок.`;
+        cart = []; updCart(); e.target.reset();
+    };
+
+    draw(); updCalc(); updCart();
+  </script>
+</body>
+</html>
+
