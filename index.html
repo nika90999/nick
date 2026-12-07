@@ -54,7 +54,7 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
     .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
-    .card-img { position: relative; height: 190px; background: #e2e8f0; cursor: pointer; }
+    .card-img { position: relative; height: 195px; background: #e0f2fe; cursor: pointer; }
     .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .stock { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.95); color: #065f46; font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
     .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
@@ -117,12 +117,11 @@
       </div>
     </div>
   </header>
-
   <section class="hero">
     <div class="container hero-grid">
       <div>
         <div class="pill">🇵🇱 Склад Польща (Жешув / Варшава) → 🇺🇦 Доставка в Україну</div>
-                <h1>Сонячні панелі з Польщі для українського малого бізнесу</h1>
+        <h1>Сонячні панелі з Польщі для українського малого бізнесу</h1>
         <p>Прямий B2B-імпорт модулів Tier-1 для кав'ярень, пекарень, СТО та магазинів. Без мита та ПДВ (УКТЗЕД 854143), поставка за 5–7 днів.</p>
         <div class="btns">
           <a href="#catalog" class="btn btn-primary">Перейти до каталогу</a>
@@ -135,7 +134,7 @@
         </div>
       </div>
       <div class="hero-img-box">
-        <img src="https://unsplash.com" alt="Сонячні панелі для бізнесу">
+        <img src="https://pexels.com" onerror="this.src=fallbackSvg" alt="Сонячні панелі для бізнесу">
         <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;">
           <span>📦 Хаб: Rzeszów, Polska</span>
           <span style="color:var(--success)">● В наявності 2 000+ шт.</span>
@@ -209,14 +208,168 @@
       </div>
     </div>
   </section>
-const msg = document.getElementById('okMsg');
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div><strong style="color:#fff">☀ SolarBridge UA</strong><p>Імпорт сонячних панелей з Польщі для малого бізнесу України.</p></div>
+      <div><p>Склад ЄС: Rzeszów, Polska • Офіс UA: Київ / Львів • +38 (067) 555-01-94</p></div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="prodModal"><div class="modal"><button class="close-btn" id="closeProd">×</button><div id="prodBody"></div></div></div>
+
+  <div class="modal-bg" id="cartModal">
+    <div class="modal">
+      <button class="close-btn" id="closeCart">×</button>
+      <h2 style="font-size:1.4rem;">Ваше B2B-замовлення</h2>
+      <div id="cartList"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0;padding-top:10px;border-top:2px solid var(--border);">
+        <span>Разом:</span><strong id="cartTot" style="font-size:1.35rem;color:var(--primary)">0 €</strong>
+      </div>
+      <form id="orderForm" style="display:grid;gap:10px;">
+        <input type="text" id="compInp" placeholder="Назва підприємства або ФОП (ЄДРПОУ)" required>
+        <input type="tel" id="phoneInp" placeholder="Телефон (+380...)" required>
+        <button type="submit" class="btn btn-primary">Сформувати рахунок-фактуру</button>
+      </form>
+      <div id="okMsg" style="display:none;background:#ecfdf5;color:#065f46;padding:12px;border-radius:10px;margin-top:12px;font-weight:600;"></div>
+    </div>
+  </div>
+
+  <script>
+    const RATE = 45;
+    let curr = 'EUR', cat = 'all', q = '', cart = [];
+    const fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://w3.org" viewBox="0 0 600 380">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>
+        <rect width="600" height="380" fill="#e0f2fe"/><circle cx="510" cy="70" r="38" fill="#f59e0b"/>
+        <polygon points="140,90 460,90 500,300 100,300" fill="url(#g)" stroke="#ffffff" stroke-width="6"/>
+        <line x1="220" y1="90" x2="200" y2="300" stroke="#93c5fd" stroke-width="3"/><line x1="300" y1="90" x2="300" y2="300" stroke="#93c5fd" stroke-width="3"/>
+        <line x1="380" y1="90" x2="400" y2="300" stroke="#93c5fd" stroke-width="3"/><line x1="125" y1="160" x2="475" y2="160" stroke="#93c5fd" stroke-width="3"/>
+        <line x1="112" y1="230" x2="488" y2="230" stroke="#93c5fd" stroke-width="3"/>
+        <text x="300" y="348" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">SolarBridge Tier-1 PV Module</text>
+      </svg>`
+    );
+
+    const items = [
+      { id: 1, brand: 'JA Solar', name: 'JA Solar DeepBlue 4.0 450W', cat: 'cafe', w: 450, eur: 140, eff: '22.5%', size: '1762×1134×30 мм', stock: '640 шт. (Жешув)', img: 'https://pexels.com', desc: 'Компактна панель N-Type для дахів кав’ярень та невеликих офісів.' },
+      { id: 2, brand: 'LONGi', name: 'LONGi Hi-MO 6 Explorer 475W', cat: 'cafe', w: 475, eur: 146, eff: '22.3%', size: '1903×1134×30 мм', stock: '420 шт. (Варшава)', img: 'https://pexels.com', desc: 'Чорний естетичний модуль HPBC з високою генерацією у похмуру погоду.' },
+      { id: 3, brand: 'Jinko Solar', name: 'Jinko Tiger Neo 550W Mono', cat: 'shop', w: 550, eur: 150, eff: '21.3%', size: '2278×1134×35 мм', stock: '980 шт. (Жешув)', img: 'https://pexels.com', desc: 'Хіт продажів для магазинів, пекарень та СТО. Швидка окупність.' },
+      { id: 4, brand: 'Trina Solar', name: 'Trina Vertex S+ 505W Dual Glass', cat: 'shop', w: 505, eur: 148, eff: '22.0%', size: '1961×1134×30 мм', stock: '510 шт. (Люблін)', img: 'https://pexels.com', desc: 'Подвійне скло (Glass-Glass) з підвищеною стійкістю до снігових навантажень.' },
+      { id: 5, brand: 'Canadian Solar', name: 'Canadian Solar HiKu7 600W', cat: 'warehouse', w: 600, eur: 168, eff: '21.7%', size: '2172×1303×35 мм', stock: '350 шт. (Жешув)', img: 'https://pexels.com', desc: 'Потужний двосторонній модуль для складів, ангарів та цехів.' },
+      { id: 6, brand: 'Risen Energy', name: 'Risen Titan S 585W Half-Cell', cat: 'warehouse', w: 585, eur: 162, eff: '21.5%', size: '2384×1096×35 мм', stock: '490 шт. (Варшава)', img: 'https://pexels.com', desc: 'Комерційна панель для максимального виробітку влітку.' }
+    ];
+
+    const fmt = e => curr === 'EUR' ? `${e.toLocaleString('uk-UA')} €` : `${Math.round(e * RATE).toLocaleString('uk-UA')} ₴`;
+
+    function draw() {
+      const list = items.filter(p => (cat === 'all' || p.cat === cat) && (p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || String(p.w).includes(q)));
+      document.getElementById('grid').innerHTML = list.length ? list.map(p => `
+        <article class="card">
+          <div class="card-img" onclick="showProd(${p.id})"><img src="${p.img}" onerror="this.src=fallbackSvg" alt="${p.name}"><span class="stock">${p.stock}</span></div>
+          <div class="card-body">
+            <div class="brand">${p.brand}</div>
+            <div class="title" onclick="showProd(${p.id})">${p.name}</div>
+            <div class="tags"><span>⚡ ${p.w} Вт</span><span>📈 ККД ${p.eff}</span><span>🇪🇺 Польща</span></div>
+            <div class="card-foot">
+              <div class="price"><strong>${fmt(p.eur)}</strong><small>за 1 шт. (0% ПДВ)</small></div>
+              <div>
+                <button class="btn-sm" onclick="showProd(${p.id})">Огляд</button>
+                <button class="btn-sm btn-sm-blue" onclick="add(${p.id},1)">+ Купити</button>
+              </div>
+            </div>
+          </div>
+        </article>`).join('') : '<p style="color:var(--muted)">Нічого не знайдено.</p>';
+    }
+
+    function showProd(id) {
+      const p = items.find(x => x.id === id);
+      document.getElementById('prodBody').innerHTML = `
+        <div class="m-grid">
+          <img src="${p.img}" onerror="this.src=fallbackSvg" alt="${p.name}">
+          <div>
+            <div class="brand">${p.brand} • Tier-1</div>
+            <h3 style="margin:4px 0 8px">${p.name}</h3>
+            <p style="font-size:0.9rem;color:var(--muted)">${p.desc}</p>
+            <table>
+              <tr><td>Потужність</td><td>${p.w} Вт</td></tr>
+              <tr><td>ККД</td><td>${p.eff}</td></tr>
+              <tr><td>Габарити</td><td>${p.size}</td></tr>
+              <tr><td>Склад</td><td>${p.stock}</td></tr>
+            </table>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+              <strong style="font-size:1.3rem;color:var(--primary)">${fmt(p.eur)}</strong>
+              <button class="btn btn-primary" onclick="add(${p.id},1);closeAll()">Додати в замовлення</button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('prodModal').classList.add('open');
+    }
+
+    function add(id, n) {
+      const ex = cart.find(x => x.id === id);
+      ex ? ex.qty += n : cart.push({ id, qty: n });
+      updCart();
+    }
+
+    function chg(id, d) {
+      const it = cart.find(x => x.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) cart = cart.filter(x => x.id !== id);
+      updCart();
+    }
+
+    function updCart() {
+      document.getElementById('cartCnt').textContent = cart.reduce((s, x) => s + x.qty, 0);
+      let tot = 0;
+      document.getElementById('cartList').innerHTML = cart.length ? cart.map(c => {
+        const p = items.find(x => x.id === c.id);
+        tot += p.eur * c.qty;
+        return `<div class="cart-row"><div><strong>${p.name}</strong><div style="font-size:0.84rem;color:var(--muted)">${fmt(p.eur)} × ${c.qty} шт.</div></div>
+          <div><button class="q-btn" onclick="chg(${p.id},-1)">−</button> <b>${c.qty}</b> <button class="q-btn" onclick="chg(${p.id},1)">+</button></div></div>`;
+      }).join('') : '<p style="color:var(--muted);padding:12px 0;">Кошик порожній.</p>';
+      document.getElementById('cartTot').textContent = fmt(tot);
+    }
+
+    function updCalc() {
+      const c = +document.getElementById('cntRng').value, t = +document.getElementById('tarRng').value;
+      const kw = (c * 550) / 1000, eur = c * 150, gen = Math.round(kw * 1100);
+      document.getElementById('cntLbl').textContent = `${c} шт.`;
+      document.getElementById('tarLbl').textContent = `${t} грн`;
+      document.getElementById('rPow').textContent = `${kw.toFixed(1)} кВт`;
+      document.getElementById('rCost').textContent = fmt(eur);
+      document.getElementById('rGen').textContent = `~${gen.toLocaleString('uk-UA')} кВт·год`;
+      document.getElementById('rPay').textContent = `~${((eur * RATE) / (gen * t)).toFixed(1)} року`;
+    }
+
+    document.getElementById('bizSel').onchange = e => { document.getElementById('cntRng').value = e.target.value; updCalc(); };
+    document.getElementById('cntRng').oninput = updCalc;
+    document.getElementById('tarRng').oninput = updCalc;
+    document.getElementById('addCalcBtn').onclick = () => { add(3, +document.getElementById('cntRng').value); document.getElementById('cartModal').classList.add('open'); };
+
+    document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); cat = b.dataset.cat; draw();
+    });
+    document.getElementById('searchInp').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
+    document.querySelectorAll('.curr-btn').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.curr-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); curr = b.dataset.curr; draw(); updCalc(); updCart();
+    });
+
+    const closeAll = () => { document.getElementById('prodModal').classList.remove('open'); document.getElementById('cartModal').classList.remove('open'); };
+    document.getElementById('openCart').onclick = () => { document.getElementById('okMsg').style.display = 'none'; document.getElementById('cartModal').classList.add('open'); };
+    document.getElementById('closeProd').onclick = closeAll;
+    document.getElementById('closeCart').onclick = closeAll;
+    document.getElementById('orderForm').onsubmit = e => {
+      e.preventDefault();
+      if (!cart.length) return alert('Додайте товари в кошик.');
+      const msg = document.getElementById('okMsg');
       msg.style.display = 'block';
       msg.textContent = `✅ Заявку для «${document.getElementById('compInp').value}» прийнято! Менеджер зв'яжеться за номером ${document.getElementById('phoneInp').value} та надішле рахунок.`;
-        cart = []; updCart(); e.target.reset();
+      cart = []; updCart(); e.target.reset();
     };
 
     draw(); updCalc(); updCart();
   </script>
 </body>
 </html>
-
