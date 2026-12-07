@@ -1,257 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FieldBite UA — Tactical Rations & Survival Gear</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FieldBite UA — Outdoor Rations, Water Filters & Tactical Gear</title>
 <style>
-:root { --bg: #121512; --card: #1b201b; --panel: #232923; --olive: #4b5d36; --olive-l: #657d49; --acc: #e65100; --txt: #f1f3f1; --mut: #a3aba3; --brd: #323a32; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Arial, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.5; }
-.top-bar { background: #0b0d0b; color: var(--mut); font-size: 0.82rem; padding: 6px 5%; display: flex; justify-content: space-between; border-bottom: 1px solid var(--brd); }
-.lang-switch button { background: transparent; border: 1px solid var(--brd); color: var(--txt); padding: 2px 8px; border-radius: 3px; cursor: pointer; margin-left: 5px; }
-.lang-switch button.active { background: var(--olive); border-color: var(--olive-l); }
-header { background: #121512; border-bottom: 1px solid var(--brd); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-.logo { font-size: 1.4rem; font-weight: 800; color: white; }
-.logo span { color: var(--acc); }
-nav a { color: var(--mut); text-decoration: none; margin: 0 14px; font-weight: 500; }
-nav a:hover { color: white; }
-.cart-btn { background: var(--acc); color: white; border: none; padding: 9px 18px; border-radius: 5px; font-weight: 700; cursor: pointer; }
-.hero { background: linear-gradient(to right, #0c0f0c, #1e2618); padding: 60px 5%; border-bottom: 1px solid var(--brd); }
-.hero-content { max-width: 680px; }
-.badge-tag { display: inline-block; background: var(--olive); color: #dcedc8; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; margin-bottom: 14px; }
-.hero h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 14px; }
-.hero p { color: #d0d6d0; margin-bottom: 22px; }
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn-primary { background: var(--acc); color: white; padding: 12px 24px; border-radius: 5px; text-decoration: none; font-weight: 700; }
-.btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid var(--brd); color: white; padding: 12px 22px; border-radius: 5px; text-decoration: none; font-weight: 600; }
-.specs-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); background: var(--panel); border-bottom: 1px solid var(--brd); padding: 20px 5%; gap: 20px; }
-.spec-item h4 { color: #a5d6a7; margin-bottom: 4px; }
-.spec-item p { color: var(--mut); font-size: 0.85rem; }
-.container { max-width: 1200px; margin: auto; padding: 40px 5%; }
-.catalog-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px; }
-.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-.filter-btn { background: var(--card); border: 1px solid var(--brd); color: var(--mut); padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; }
-.filter-btn.active, .filter-btn:hover { background: var(--olive); color: white; border-color: var(--olive-l); }
-.search-input { background: var(--card); border: 1px solid var(--brd); color: white; padding: 9px 14px; border-radius: 4px; min-width: 240px; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
-.product-card { background: var(--card); border: 1px solid var(--brd); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
-.product-img-wrap { height: 170px; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: linear-gradient(135deg, #1f2819, #121610); border-bottom: 1px solid var(--brd); position: relative; }
-.prod-badge { position: absolute; top: 10px; left: 10px; background: rgba(18,21,18,0.9); border: 1px solid var(--olive-l); color: #c5e1a5; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 3px; }
-.product-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
-.product-cat { font-size: 0.75rem; text-transform: uppercase; color: var(--mut); margin-bottom: 4px; }
-.product-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
-.product-desc { font-size: 0.87rem; color: var(--mut); margin-bottom: 14px; flex-grow: 1; }
-.product-meta { font-size: 0.8rem; color: #a5d6a7; background: var(--panel); padding: 6px 10px; border-radius: 4px; margin-bottom: 14px; }
-.product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--brd); padding-top: 12px; }
-.price { font-size: 1.25rem; font-weight: 800; color: white; }
-.add-btn { background: var(--olive); color: white; border: none; padding: 8px 14px; border-radius: 4px; font-weight: 600; cursor: pointer; }
-.add-btn:hover { background: var(--acc); }
-.b2b-box { background: var(--panel); border: 1px solid var(--brd); border-left: 5px solid var(--acc); border-radius: 8px; padding: 28px; margin-top: 45px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.b2b-box h3 { margin-bottom: 10px; color: white; }
-.b2b-box ul { list-style: none; }
-.b2b-box li { margin-bottom: 8px; color: var(--mut); font-size: 0.9rem; }
-.b2b-box li strong { color: var(--txt); }
-.cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; justify-content: flex-end; z-index: 200; }
-.cart-drawer { background: var(--card); width: 100%; max-width: 410px; height: 100%; padding: 24px; display: flex; flex-direction: column; border-left: 1px solid var(--brd); overflow-y: auto; }
-.cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--brd); padding-bottom: 12px; margin-bottom: 14px; }
-.close-cart { background: transparent; border: none; color: var(--mut); font-size: 1.6rem; cursor: pointer; }
-.cart-items { flex-grow: 1; }
-.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--brd); font-size: 0.9rem; }
-.qty-controls button { background: var(--panel); border: 1px solid var(--brd); color: white; width: 26px; height: 26px; cursor: pointer; border-radius: 3px; }
-.checkout-form { border-top: 1px solid var(--brd); padding-top: 14px; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
-.checkout-form input, .checkout-form select { background: var(--bg); border: 1px solid var(--brd); color: white; padding: 10px; border-radius: 4px; }
-.total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; margin: 8px 0; }
-footer { background: #0b0d0b; border-top: 1px solid var(--brd); color: var(--mut); text-align: center; padding: 26px 5%; margin-top: 50px; font-size: 0.88rem; }
-@media (max-width: 768px) { nav { display: none; } .hero h1 { font-size: 1.8rem; } }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f6f4;color:#222;line-height:1.5}
+.top{background:#2c3a21;color:#e0e8d9;font-size:.82rem;padding:7px 5%;display:flex;justify-content:space-between;align-items:center}
+.top button{background:rgba(255,255,255,.15);border:none;color:#fff;padding:3px 9px;border-radius:3px;cursor:pointer;margin-left:5px}
+.top button.act{background:#e65100;font-weight:700}
+header{background:#fff;border-bottom:1px solid #dfe3df;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:99;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.logo{font-size:1.5rem;font-weight:900;color:#2c3a21;letter-spacing:.5px}.logo span{color:#e65100}
+.srch{flex-grow:1;max-width:450px;padding:10px 14px;border:1px solid #ccd2cc;border-radius:5px;font-size:.95rem}
+.cbtn{background:#e65100;color:#fff;border:none;padding:10px 18px;border-radius:5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.banner{background:linear-gradient(90deg,#2c3a21,#475c36);color:#fff;padding:35px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.banner h1{font-size:1.85rem;margin-bottom:8px}.banner p{color:#e4ece0;max-width:620px;font-size:.98rem}
+.main{max-width:1220px;margin:25px auto;padding:0 5%;display:grid;grid-template-columns:230px 1fr;gap:24px}
+.side{background:#fff;border:1px solid #dfe3df;border-radius:8px;padding:16px;height:fit-content}
+.side h3{font-size:1rem;margin-bottom:12px;color:#2c3a21;border-bottom:1px solid #eee;padding-bottom:8px}
+.cat-btn{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 10px;border-radius:5px;cursor:pointer;font-size:.92rem;color:#333;margin-bottom:4px}
+.cat-btn:hover,.cat-btn.act{background:#eef3ea;color:#2c3a21;font-weight:700}
+.toolbar{background:#fff;border:1px solid #dfe3df;border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.toolbar select{padding:7px 10px;border:1px solid #ccd2cc;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #dfe3df;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{box-shadow:0 6px 16px rgba(0,0,0,.08);transform:translateY(-2px)}
+.img-box{position:relative;height:175px;background:#eef1ee}
+.img-box img{width:100%;height:100%;object-fit:cover}
+.bdg{position:absolute;top:10px;left:10px;background:#e65100;color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:3px}
+.cbody{padding:14px;display:flex;flex-direction:column;flex-grow:1}
+.ctag{font-size:.74rem;color:#687568;text-transform:uppercase}.cttl{font-size:1rem;font-weight:700;margin:4px 0 6px;color:#1b221b}
+.cdsc{font-size:.83rem;color:#555;margin-bottom:10px;flex-grow:1}
+.cmeta{font-size:.78rem;color:#2c3a21;background:#eef3ea;padding:4px 8px;border-radius:4px;margin-bottom:12px;font-weight:600}
+.cft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:10px}
+.prc{font-size:1.2rem;font-weight:800;color:#2c3a21}.add{background:#4b6338;color:#fff;border:none;padding:8px 13px;border-radius:4px;cursor:pointer;font-weight:600}
+.add:hover{background:#e65100}
+.info{max-width:1220px;margin:30px auto;padding:0 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.ibox{background:#fff;border:1px solid #dfe3df;border-left:4px solid #4b6338;padding:20px;border-radius:6px}
+.ibox h3{margin-bottom:8px;color:#2c3a21;font-size:1.05rem}.ibox p{font-size:.88rem;color:#444}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;justify-content:flex-end;z-index:200}
+.drw{background:#fff;width:100%;max-width:400px;height:100%;padding:22px;display:flex;flex-direction:column;overflow-y:auto}
+.citem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:.88rem}
+.citem button{background:#eef3ea;border:none;width:25px;height:25px;cursor:pointer;font-weight:700;border-radius:3px}
+.frm{margin-top:15px;display:flex;flex-direction:column;gap:9px;border-top:1px solid #eee;padding-top:14px}
+.frm input,.frm select{padding:9px;border:1px solid #ccc;border-radius:4px}
+footer{background:#222b1b;color:#cfd8c8;text-align:center;padding:24px 5%;margin-top:40px;font-size:.86rem}
+@media(max-width:768px){.main{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<div class="top-bar">
-<div>🇺🇦 Direct Export from Ukraine to Poland & EU | HACCP & ISO 22000 Certified</div>
-<div class="lang-switch">
-<span>Language:</span>
-<button class="active" onclick="setLang('en', this)">EN</button>
-<button onclick="setLang('pl', this)">PL</button>
+<div class="top"><div>🇺🇦 Direct Export Ukraine → Poland & EU | HACCP & ISO 22000</div><div><button class="act" onclick="setL('en',this)">EN</button><button onclick="setL('pl',this)">PL</button></div></div>
+<header><div class="logo">FIELD<span>BITE</span> UA</div><input class="srch" id="q" placeholder="Search rations, water filters, heaters..." onkeyup="draw()"><button class="cbtn" onclick="tog()">🛒 <span data-i="cart">Cart</span> (<span id="cnt">0</span>)</button></header>
+<div class="banner"><div><h1 data-i="ht">Autonomous Rations, Water Filters & Survival Gear</h1><p data-i="hs">Ready-to-eat Ukrainian retort meals, WHO water purification tablets, and field gear for trekking, military & blackout emergencies.</p></div></div>
+<div class="main">
+<aside class="side"><h3 data-i="cats">Categories</h3>
+<button class="cat-btn act" onclick="flt('all',this)">All Equipment (8)</button>
+<button class="cat-btn" onclick="flt('meals',this)">🍲 Retort Meals (MRE)</button>
+<button class="cat-btn" onclick="flt('water',this)">💧 Water Purification</button>
+<button class="cat-btn" onclick="flt('gear',this)">🔥 Heaters & Kits</button>
+</aside>
+<section><div class="toolbar"><span id="res-count" style="font-weight:600;color:#444">Showing 8 items</span><select id="srt" onchange="draw()"><option value="def">Sort: Featured</option><option value="asc">Price: Low to High</option><option value="desc">Price: High to Low</option></select></div><div class="grid" id="grid"></div></section>
 </div>
-</div>
-
-<header>
-<div class="logo">FIELD<span>BITE</span> UA</div>
-<nav>
-<a href="#catalog" data-i18n="nav_catalog">Catalog</a>
-<a href="#export" data-i18n="nav_export">Export & B2B</a>
-<a href="#survival" data-i18n="nav_guide">Field Guide</a>
-</nav>
-<button class="cart-btn" onclick="toggleCart()">🛒 <span data-i18n="cart_btn">Cart</span> (<span id="cart-count">0</span>)</button>
-</header>
-
-<section class="hero">
-<div class="hero-content">
-<span class="badge-tag" data-i18n="hero_badge">Tactical • Mountain Trekking • Blackout Ready</span>
-<h1 data-i18n="hero_title">Autonomous Rations, Water Purification & Field Survival Gear</h1>
-<p data-i18n="hero_sub">Full-calorie Ukrainian retort meals with flameless heaters, WHO-certified water purification tablets, and ultralight field filters. No fire, gas, or electricity required.</p>
-<div class="hero-actions">
-<a href="#catalog" class="btn-primary" data-i18n="hero_cta">Explore Gear & Rations</a>
-<a href="#export" class="btn-secondary" data-i18n="hero_b2b">B2B Wholesale (Poland)</a>
-</div>
-</div>
-</section>
-
-<section class="specs-strip" id="survival">
-<div class="spec-item"><h4>🔥 Flameless Heating</h4><p>Add 50 ml of cold water to heat a 350g meal to 65°C in 5 minutes without smoke or flame.</p></div>
-<div class="spec-item"><h4>💧 Safe Water Anywhere</h4><p>Purification tablets & 0.1-micron hollow fiber filters remove 99.99% of bacteria and protozoa.</p></div>
-<div class="spec-item"><h4>🛡️ 24-Month Shelf Life</h4><p>High-pressure autoclave sterilization preserves natural meat and nutrients without a fridge.</p></div>
-<div class="spec-item"><h4>🚚 Fast EU Dispatch</h4><p>Fulfillment warehouse in Poland: 1–3 day delivery via InPost Paczkomaty, DHL, or Nova Post.</p></div>
-</section>
-
-<div class="container" id="catalog">
-<div class="catalog-header">
-<div class="filter-bar">
-<button class="filter-btn active" onclick="filterProducts('all', this)">All Equipment (8)</button>
-<button class="filter-btn" onclick="filterProducts('meals', this)">Retort Meals (MRE)</button>
-<button class="filter-btn" onclick="filterProducts('water', this)">Water Purification</button>
-<button class="filter-btn" onclick="filterProducts('gear', this)">Heating & Kits</button>
-</div>
-<input type="text" class="search-input" id="searchInput" placeholder="Search rations, filters, heaters..." onkeyup="renderProducts()">
+<div class="info">
+<div class="ibox"><h3>🇵🇱 Target Market: Poland</h3><p>Direct export to Warsaw, Krakow, Zakopane & nationwide via InPost Paczkomaty. Customer support in Polish, English, and Ukrainian.</p></div>
+<div class="ibox"><h3>🤝 B2C & B2B Cooperation</h3><p>Retail orders from 1 unit (BLIK, Stripe, PayPal) and B2B wholesale boxes (20 pcs, -25% discount) for outdoor shops and NGOs.</p></div>
+<div class="ibox"><h3>🛡️ EU Quality Standards</h3><p>Produced under ISO 22000 & HACCP standards with full EU TRACES NT veterinary/phytosanitary customs clearance.</p></div>
 </div>
 
-<div class="product-grid" id="productGrid"></div>
-
-<div class="b2b-box" id="export">
-<div>
-<h3>Target Market & Export Conditions</h3>
-<ul><a href="#export" class="btn-secondary" data-i18n="hero_b2b">B2B Wholesale (Poland)</a>
-</div>
-</div>
-</section>
-
-<section class="specs-strip" id="survival">
-<div class="spec-item"><h4>🔥 Flameless Heating</h4><p>Add 50 ml of cold water to heat a 350g meal to 65°C in 5 minutes without smoke or flame.</p></div>
-<div class="spec-item"><h4>💧 Safe Water Anywhere</h4><p>Purification tablets & 0.1-micron hollow fiber filters remove 99.99% of bacteria and protozoa.</p></div>
-<div class="spec-item"><h4>🛡️ 24-Month Shelf Life</h4><p>High-pressure autoclave sterilization preserves natural meat and nutrients without a fridge.</p></div>
-<div class="spec-item"><h4>🚚 Fast EU Dispatch</h4><p>Fulfillment warehouse in Poland: 1–3 day delivery via InPost Paczkomaty, DHL, or Nova Post.</p></div>
-</section>
-
-<div class="container" id="catalog">
-<div class="catalog-header">
-<div class="filter-bar">
-<button class="filter-btn active" onclick="filterProducts('all', this)">All Equipment (8)</button>
-<button class="filter-btn" onclick="filterProducts('meals', this)">Retort Meals (MRE)</button>
-<button class="filter-btn" onclick="filterProducts('water', this)">Water Purification</button>
-<button class="filter-btn" onclick="filterProducts('gear', this)">Heating & Kits</button>
-</div>
-<input type="text" class="search-input" id="searchInput" placeholder="Search rations, filters, heaters..." onkeyup="renderProducts()">
-</div>
-
-<div class="product-grid" id="productGrid"></div>
-
-<div class="b2b-box" id="export">
-<div>
-<h3>Target Market & Export Conditions</h3>
-<ul>
-<li><strong>Target Country:</strong> Republic of Poland (Warsaw, Krakow, Zakopane, Rzeszów & nationwide).</li>
-<li><strong>Customer Support Languages:</strong> Polish (Polski), English, Ukrainian.</li>
-<li><strong>Target Audience:</strong> Mountaineers, bushcraft enthusiasts, humanitarian organizations, and households preparing emergency blackout kits.</li>
-</ul>
-</div>
-<div>
-<h3>Cooperation & Logistics Terms</h3>
-<ul>
-<li><strong>Retail Orders (B2C):</strong> From 1 unit via InPost Parcel Lockers or courier. Payment via BLIK, Apple Pay, Stripe, PayPal.</li>
-<li><strong>Wholesale Orders (B2B):</strong> Boxes of 20 units with 25% partner discount for outdoor shops and survival distributors.</li>
-<li><strong>Customs & Quality:</strong> Full EU veterinary/phytosanitary clearance (TRACES NT) and ISO 22000 certification.</li>
-</ul>
-</div>
-</div>
-</div>
-
-<div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this) toggleCart()">
-<div class="cart-drawer">
-<div class="cart-header">
-<h3>Your Field Order</h3>
-<button class="close-cart" onclick="toggleCart()">&times;</button>
-</div>
-<div class="cart-items" id="cartItems"><p style="color:var(--mut);">Your cart is currently empty.</p></div>
-<div class="checkout-form">
-<div class="total-row"><span>Total:</span><span id="cartTotal">€0.00</span></div>
-<select id="orderType">
-<option value="B2C">B2C Retail — InPost Paczkomat / Courier</option>
-<option value="B2B">B2B Wholesale — Request Invoice & Discount</option>
-</select>
-<input type="text" id="custName" placeholder="Full Name or Company">
-<input type="email" id="custEmail" placeholder="Email for tracking / invoice">
-<input type="text" id="custCity" placeholder="City / InPost Locker ID (e.g., WAW01A)">
-<button class="cart-btn" style="width:100%;" onclick="submitOrder()">Confirm Order</button>
-</div>
-</div>
-</div>
+<div class="mod" id="mod" onclick="if(event.target===this)tog()"><div class="drw">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:10px"><h3>Your Field Order</h3><button style="background:none;border:none;font-size:1.5rem;cursor:pointer" onclick="tog()">&times;</button></div>
+<div id="items" style="flex-grow:1"></div>
+<div class="frm">
+<div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem"><span>Total:</span><span id="tot">€0.00</span></div>
+<select id="otype"><option>B2C Retail — InPost Paczkomat / Courier</option><option>B2B Wholesale — Request Invoice (-25%)</option></select>
+<input id="cname" placeholder="Your Name or Company">
+<input id="cmail" placeholder="Email for tracking / invoice">
+<input id="ccity" placeholder="City / InPost Locker ID (e.g., WAW01A)">
+<button class="cbtn" style="width:100%" onclick="send()">Confirm Order</button>
+</div></div></div>
 
 <footer>
 <p>© Вероніка Стожок, 2026 | Contact: export@https://example.com | Warsaw / Kyiv</p>
-<p style="margin-top:6px;"><em>Навчальний демонстраційний сайт (Educational Demo Website)</em></p>
+<p style="margin-top:5px"><em>Навчальний демонстраційний сайт (Educational Demo Website)</em></p>
 </footer>
 
 <script>
-const products = [
-{ id: 1, cat: 'meals', catLabel: 'Retort Meal (350g)', badge: 'BESTSELLER', title: 'Ukrainian Borscht with Beef', desc: 'Authentic rich beetroot soup with tender beef chunks, beans, and vegetables. Includes flameless heater.', meta: '480 kcal • 24 mo shelf life', price: 5.50, icon: '🍲' },
-{ id: 2, cat: 'meals', catLabel: 'Retort Meal (350g)', badge: 'HIGH ENERGY', title: 'Carpathian Bograch Stew', desc: 'Hearty smoked pork & beef goulash with sweet paprika and potatoes for cold mountain conditions.', meta: '610 kcal • 24 mo shelf life', price: 5.80, icon: '🥩' },
-{ id: 3, cat: 'meals', catLabel: 'Retort Meal (350g)', badge: 'PROTEIN MAX', title: 'Buckwheat with Stewed Meat', desc: 'Slow-cooked whole buckwheat with pork and caramelized onions. Ready to eat hot or cold.', meta: '590 kcal • 24 mo shelf life', price: 5.20, icon: '🍛' },
-{ id: 4, cat: 'water', catLabel: 'Water Purification', badge: 'WHO STANDARD', title: 'AquaSafe Chlorine Dioxide Tablets (50 pcs)', desc: 'Purifies up to 100 liters of river, lake, or rainwater. Eliminates viruses, bacteria, and Giardia.', meta: '100L capacity • Weight: 35g', price: 8.90, icon: '💊' },
-{ id: 5, cat: 'water', catLabel: 'Water Filtration', badge: '0.1 MICRON', title: 'Tactical Hollow-Fiber Straw Filter', desc: 'Personal emergency water filter membrane. Drink directly from streams or attach to standard bottles.', meta: '1,500L lifespan • Weight: 65g', price: 16.50, icon: '💧' },
-{ id: 6, cat: 'gear', catLabel: 'No-Fire Heating', badge: 'BLACKOUT KIT', title: 'Flameless Ration Heaters (Pack of 5)', desc: 'Chemical heating pads activated by 50 ml of water. Safely warms retort pouches inside tents or shelters.', meta: 'Heats up to 75°C • Zero smoke', price: 6.00, icon: '🔥' },
-{ id: 7, cat: 'gear', catLabel: 'Emergency Energy', badge: '24H RATION', title: '72-Hour Blackout & Trekking Ration Box', desc: 'Complete kit: 6 retort meals, 6 flameless heaters, 20 water purification tablets, and energy bars.', meta: '4,200 kcal total • Waterproof box', price: 34.00, icon: '🎒' },
-{ id: 8, cat: 'meals', catLabel: 'Energy Snack', badge: 'NO SUGAR', title: 'Freeze-Dried Berry & Nut Tactical Bar (3x60g)', desc: 'Concentrated carbohydrate and protein bar with Ukrainian wild blueberries and walnuts.', meta: '780 kcal/pack • Lightweight', price: 4.50, icon: '🍫' }
+const P=[
+{id:1,c:'meals',cl:'Retort Meal (350g)',b:'BESTSELLER',t:'Ukrainian Borscht with Beef',d:'Rich beetroot soup with tender beef & vegetables + flameless heater.',m:'480 kcal • 24 mo shelf life',p:5.50,img:'https://unsplash.com'},
+{id:2,c:'meals',cl:'Retort Meal (350g)',b:'HIGH ENERGY',t:'Carpathian Bograch Stew',d:'Hearty smoked pork & beef goulash with sweet paprika for cold mountains.',m:'610 kcal • 24 mo shelf life',p:5.80,img:'https://unsplash.com'},
+{id:3,c:'meals',cl:'Retort Meal (350g)',b:'PROTEIN MAX',t:'Buckwheat with Stewed Meat',d:'Slow-cooked whole buckwheat with pork and onions. Eat hot or cold.',m:'590 kcal • 24 mo shelf life',p:5.20,img:'https://unsplash.com'},
+{id:4,c:'water',cl:'Water Purification',b:'WHO STANDARD',t:'AquaSafe Chlorine Tablets (50 pcs)',d:'Purifies up to 100L of river or rainwater from viruses and bacteria.',m:'100L capacity • Weight: 35g',p:8.90,img:'https://unsplash.com'},
+{id:5,c:'water',cl:'Water Filtration',b:'0.1 MICRON',t:'Tactical Hollow-Fiber Straw Filter',d:'Personal emergency water filter membrane for streams and bottles.',m:'1,500L lifespan • Weight: 65g',p:16.50,img:'https://unsplash.com'},
+{id:6,c:'gear',cl:'No-Fire Heating',b:'BLACKOUT KIT',t:'Flameless Ration Heaters (Pack of 5)',d:'Chemical heating pads activated by 50 ml of water. Zero smoke or flame.',m:'Heats to 75°C • Safe indoors',p:6.00,img:'https://unsplash.com'},
+{id:7,c:'gear',cl:'Emergency Kit',b:'72H RATION',t:'72-Hour Blackout & Trekking Box',d:'6 retort meals, 6 flameless heaters, 20 water tablets & energy bars.',m:'4,200 kcal • Waterproof box',p:34.00,img:'https://unsplash.com'},
+{id:8,c:'meals',cl:'Energy Snack',b:'NO SUGAR',t:'Freeze-Dried Berry & Nut Bar (3x60g)',d:'High-calorie bar with Ukrainian wild blueberries and walnuts.',m:'780 kcal/pack • Ultralight',p:4.50,img:'https://unsplash.com'}
 ];
-let cart = [];
-let currentCategory = 'all';
-function renderProducts() {
-const grid = document.getElementById('productGrid');
-const query = document.getElementById('searchInput').value.toLowerCase();
-grid.innerHTML = '';
-products.filter(p => (currentCategory === 'all' || p.cat === currentCategory) && (p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)))
-.forEach(p => {
-grid.innerHTML += '<div class="product-card"><div class="product-img-wrap"><span class="prod-badge">' + p.badge + '</span>' + p.icon + '</div><div class="product-body"><div class="product-cat">' + p.catLabel + '</div><div class="product-title">' + p.title + '</div><div class="product-desc">' + p.desc + '</div><div class="product-meta">' + p.meta + '</div><div class="product-footer"><span class="price">€' + p.price.toFixed(2) + '</span><button class="add-btn" onclick="addToCart(' + p.id + ')">+ Add to Cart</button></div></div></div>';
-});
+let C=[],cat='all';
+function draw(){
+const g=document.getElementById('grid'),q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('srt').value;
+let list=P.filter(x=>(cat==='all'||x.c===cat)&&(x.t.toLowerCase().includes(q)||x.d.toLowerCase().includes(q)));
+if(s==='asc')list.sort((a,b)=>a.p-b.p);
+if(s==='desc')list.sort((a,b)=>b.p-a.p);
+document.getElementById('res-count').textContent='Showing '+list.length+' items';
+g.innerHTML=list.map(x=>'<div class="card"><div class="img-box"><span class="bdg">'+x.b+'</span><img src="'+x.img+'" alt="'+x.t+'"></div><div class="cbody"><div class="ctag">'+x.cl+'</div><div class="cttl">'+x.t+'</div><div class="cdsc">'+x.d+'</div><div class="cmeta">'+x.m+'</div><div class="cft"><span class="prc">€'+x.p.toFixed(2)+'</span><button class="add" onclick="add('+x.id+')">+ Add to Cart</button></div></div></div>').join('');
 }
-function filterProducts(cat, btn) {
-currentCategory = cat;
-document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-renderProducts();
+function flt(c,b){cat=c;document.querySelectorAll('.cat-btn').forEach(e=>e.classList.remove('act'));b.classList.add('act');draw();}
+function add(id){const x=P.find(e=>e.id===id),ex=C.find(e=>e.id===id);ex?ex.q++:C.push({...x,q:1});upd();}
+function chg(id,d){const i=C.findIndex(e=>e.id===id);if(i>-1){C[i].q+=d;if(C[i].q<=0)C.splice(i,1);upd();}}
+function upd(){
+document.getElementById('cnt').textContent=C.reduce((s,i)=>s+i.q,0);
+document.getElementById('tot').textContent='€'+C.reduce((s,i)=>s+i.p*i.q,0).toFixed(2);
+document.getElementById('items').innerHTML=C.length?C.map(i=>'<div class="citem"><div><strong>'+i.t+'</strong><br><span style="color:#666">€'+i.p.toFixed(2)+' × '+i.q+'</span></div><div><button onclick="chg('+i.id+',-1)">-</button> '+i.q+' <button onclick="chg('+i.id+',1)">+</button></div></div>').join(''):'<p style="color:#777">Your cart is empty.</p>';
 }
-function addToCart(id) {
-const item = products.find(p => p.id === id);
-const existing = cart.find(c => c.id === id);
-if (existing) existing.qty += 1; else cart.push({ ...item, qty: 1 });
-updateCartUI();
+function tog(){const m=document.getElementById('mod');m.style.display=m.style.display==='flex'?'none':'flex';}
+function send(){
+const n=document.getElementById('cname').value.trim(),e=document.getElementById('cmail').value.trim();
+if(!C.length)return alert('Cart is empty!');
+if(!n||!e)return alert('Please enter your name and email.');
+alert('Thank you, '+n+'! Order ('+document.getElementById('tot').textContent+') confirmed. Details sent to '+e);
+C=[];upd();tog();
 }
-function changeQty(id, delta) {
-const idx = cart.findIndex(c => c.id === id);
-if (idx > -1) { cart[idx].qty += delta; if (cart[idx].qty <= 0) cart.splice(idx, 1); updateCartUI(); }
-}
-function updateCartUI() {
-document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
-const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-document.getElementById('cartTotal').textContent = '€' + total.toFixed(2);
-const itemsEl = document.getElementById('cartItems');
-itemsEl.innerHTML = cart.length === 0 ? '<p style="color:var(--mut);">Your cart is currently empty.</p>' : cart.map(i => '<div class="cart-item"><div><strong>' + i.title + '</strong><br><span style="color:var(--mut);">€' + i.price.toFixed(2) + ' × ' + i.qty + '</span></div><div class="qty-controls"><button onclick="changeQty(' + i.id + ', -1)">-</button><span style="margin:0 6px;">' + i.qty + '</span><button onclick="changeQty(' + i.id + ', 1)">+</button></div></div>').join('');
-}
-function toggleCart() { const o = document.getElementById('cartOverlay'); o.style.display = o.style.display === 'flex' ? 'none' : 'flex'; }
-function submitOrder() {
-const name = document.getElementById('custName').value.trim();
-const email = document.getElementById('custEmail').value.trim();
-if (cart.length === 0) return alert('Please add at least one item to your cart.');
-if (!name || !email) return alert('Please enter your name and email address.');
-alert('Thank you, ' + name + '! Your order (' + document.getElementById('cartTotal').textContent + ') has been registered. Tracking details will be sent to ' + email + '.');
-cart = []; updateCartUI(); toggleCart();
-}
-const i18n = {
-en: { nav_catalog: 'Catalog', nav_export: 'Export & B2B', nav_guide: 'Field Guide', cart_btn: 'Cart', hero_badge: 'Tactical • Mountain Trekking • Blackout Ready', hero_title: 'Autonomous Rations, Water Purification & Field Survival Gear', hero_sub: 'Full-calorie Ukrainian retort meals with flameless heaters, WHO-certified water purification tablets, and ultralight field filters. No fire, gas, or electricity required.', hero_cta: 'Explore Gear & Rations', hero_b2b: 'B2B Wholesale (Poland)' },
-pl: { nav_catalog: 'Katalog', nav_export: 'Eksport i B2B', nav_guide: 'Poradnik', cart_btn: 'Koszyk', hero_badge: 'Taktyka • Górski Trekking • Zestawy Awaryjne', hero_title: 'Autonomiczne Racje Żywnościowe, Filtry Wody i Sprzęt Outdoor', hero_sub: 'Pełnowartościowe ukraińskie dania w opakowaniach retortowych z bezpłomieniowym podgrzewaczem, tabletki do uzdatniania wody i ultralekkie filtry polowe.', hero_cta: 'Zobacz Katalog', hero_b2b: 'Oferta Hurtowa B2B' }
-};
-function setLang(lang, btn) {
-
-<li><strong>Target Country:</strong> Republic of Poland (Warsaw, Krakow, Zakopane, Rzeszów & nationwide).</li>
-<li><strong>Customer Support Languages:</strong> Polish (Polski), English, Ukrainian.</li>
+const T={en:{cart:'Cart',ht:'Autonomous Rations, Water Filters & Survival Gear',hs:'Ready-to-eat Ukrainian retort meals, WHO water purification tablets, and field gear for trekking, military & blackout emergencies.',cats:'Categories'},pl:{cart:'Koszyk',ht:'Autonomiczne Racje Żywnościowe, Filtry Wody i Sprzęt Outdoor',hs:'Gotowe ukraińskie dania retortowe, tabletki do uzdatniania wody i sprzęt survivalowy na wyprawy oraz sytuacje awaryjne.',cats:'Kategorie'}};
+function setL(l,b){document.querySelectorAll('.top button').forEach(e=>e.classList.remove('act'));b.classList.add('act');document.querySelectorAll('[data-i]').forEach(e=>{if(T[l][e.dataset.i])e.textContent=T[l][e.dataset.i];});}
+draw();upd();
+</script>
+</body>
+</html>
