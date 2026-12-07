@@ -3,90 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FieldBite UA — Ready-to-Eat Retort Meals for Extreme Conditions</title>
+    <title>FieldBite UA — Tactical & Outdoor Rations, Water Filters & Survival Gear</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; color: #2b2b2b; line-height: 1.6; background-color: #fafafa; }
-        header { background: #2d3b22; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        header a { color: #e0e0e0; text-decoration: none; margin-left: 18px; font-weight: 500; }
-        header a:hover { color: #ff8f00; }
-        .hero { background: linear-gradient(rgba(20, 25, 15, 0.7), rgba(20, 25, 15, 0.7)), url('https://unsplash.com') center/cover; color: white; text-align: center; padding: 85px 20px; }
-        .hero h1 { font-size: 2.4rem; margin-bottom: 12px; }
-        .hero p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 20px; }
-        .btn { display: inline-block; background: #e65100; color: white; padding: 12px 28px; text-decoration: none; border-radius: 5px; font-weight: bold; }
-        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
-        .card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 22px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-        .price { font-size: 1.4rem; color: #2d3b22; font-weight: bold; margin-top: 10px; }
-        .info-box { background: #eef2e6; border-left: 5px solid #2d3b22; padding: 25px; border-radius: 6px; margin-top: 35px; }
-        form { display: flex; flex-direction: column; gap: 12px; max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 8px; border: 1px solid #ddd; }
-        input, textarea { padding: 11px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
-        button { background: #2d3b22; color: white; border: none; padding: 12px; font-size: 1rem; border-radius: 4px; cursor: pointer; font-weight: bold; }
-        footer { background: #1c1c1c; color: #bbb; text-align: center; padding: 22px; margin-top: 40px; font-size: 0.9rem; }
+        :root {
+            --bg-dark: #121512;
+            --bg-card: #1b201b;
+            --bg-panel: #232923;
+            --olive: #4b5d36;
+            --olive-light: #657d49;
+            --accent: #e65100;
+            --accent-hover: #ff6d00;
+            --text-main: #f1f3f1;
+            --text-muted: #a3aba3;
+            --border: #323a32;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+        .top-bar {
+            background: #0b0d0b;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            padding: 6px 5%;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+        .lang-switch button {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 2px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            margin-left: 5px;
+        }
+        .lang-switch button.active {
+            background: var(--olive);
+            border-color: var(--olive-light);
+        }
+        header {
+            background: rgba(18, 21, 18, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; color: white; }
+        .logo span { color: var(--accent); }
+        nav a { color: var(--text-muted); text-decoration: none; margin: 0 14px; font-weight: 500; font-size: 0.95rem; }
+        nav a:hover { color: white; }
+        .cart-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-btn:hover { background: var(--accent-hover); }
+        .hero {
+            background: linear-gradient(to right, rgba(12, 15, 12, 0.92), rgba(18, 22, 18, 0.65)),
+                        url('https://unsplash.com') center/cover;
+            padding: 70px 5%;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-content { max-width: 680px; }
+        .badge-tag {
+            display: inline-block;
+            background: var(--olive);
+            color: #dcedc8;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 16px; }
+        .hero p { color: #d0d6d0; font-size: 1.05rem; margin-bottom: 24px; }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-primary { background: var(--accent); color: white; padding: 12px 24px; border-radius: 5px; text-decoration: none; font-weight: 700; }
+        .btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: white; padding: 12px 22px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+        .specs-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 5%;
+            gap: 20px;
+        }
+        .spec-item h4 { color: #a5d6a7; font-size: 0.95rem; margin-bottom: 4px; }
+        .spec-item p { color: var(--text-muted); font-size: 0.85rem; }
+        .container { max-width: 1200px; margin: auto; padding: 40px 5%; }
+        .catalog-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px; }
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--olive); color: white; border-color: var(--olive-light); }
+        .search-input { background: var(--bg-card); border: 1px solid var(--border); color: white; padding: 9px 14px; border-radius: 4px; min-width: 240px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { border-color: var(--olive-light); }
+        .product-img-wrap { position: relative; height: 185px; background: #0f120f; overflow: hidden; }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
+        .prod-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(18, 21, 18, 0.9);
+            border: 1px solid var(--olive-light);
+            color: #c5e1a5;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 3px;
+        }
+        .product-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-cat { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+        .product-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+        .product-desc { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
+        .product-meta { font-size: 0.8rem; color: #a5d6a7; background: var(--bg-panel); padding: 6px 10px; border-radius: 4px; margin-bottom: 14px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 12px; }
+        .price { font-size: 1.25rem; font-weight: 800; color: white; }
+        .add-btn { background: var(--olive); color: white; border: none; padding: 8px 14px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+        .add-btn:hover { background: var(--accent); }
+        .b2b-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+            border-radius: 8px;
+            padding: 28px;
+            margin-top: 45px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .b2b-box h3 { margin-bottom: 10px; color: white; }
+        .b2b-box ul { list-style: none; }
+        .b2b-box li { margin-bottom: 8px; color: var(--text-muted); font-size: 0.9rem; }
+        .b2b-box li strong { color: var(--text-main); }
+        .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; justify-content: flex-end; z-index: 200; }
+        .cart-drawer {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 410px;
+            height: 100%;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+            overflow-y: auto;
+        }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
+        .close-cart { background: transparent; border: none; color: var(--text-muted); font-size: 1.6rem; cursor: pointer; }
+        .cart-items { flex-grow: 1; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        .qty-controls button { background: var(--bg-panel); border: 1px solid var(--border); color: white; width: 26px; height: 26px; cursor: pointer; border-radius: 3px; }
+        .checkout-form { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .checkout-form input, .checkout-form select { background: var(--bg-dark); border: 1px solid var(--border); color: white; padding: 10px; border-radius: 4px; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; margin: 8px 0; }
+        footer { background: #0b0d0b; border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; padding: 26px 5%; margin-top: 50px; font-size: 0.88rem; }
+        @media (max-width: 768px) { nav { display: none; } .hero h1 { font-size: 1.8rem; } }
     </style>
 </head>
 <body>
 
-<header>
-    <div><strong>FieldBite UA</strong> | Outdoor & Emergency Meals</div>
-    <nav>
-        <a href="#menu">Menu</a>
-        <a href="#features">Why Retort?</a>
-        <a href="#order">Order / B2B</a>
-    </nav>
-</header>
-
-<section class="hero">
-    <h1>Hot Ukrainian Meals Anywhere — No Fire or Electricity Needed</h1>
-    <p>Ready-to-eat 350g retort pouches with flameless heaters. Built for hiking, camping, blackout emergencies, and tough field conditions. Direct export to Poland.</p>
-    <a href="#order" class="btn">Order Ration Pack / B2B Price</a>
-</section>
-
-<div class="container" id="menu">
-    <h2>Field Menu (350g Pouch + Flameless Heater)</h2>
-    <p>Sterilized under high pressure: 24-month shelf life without refrigeration or artificial preservatives.</p>
-    <div class="grid">
-        <div class="card">
-            <h3>Ukrainian Borscht with Beef</h3>
-            <p>Rich traditional beetroot soup with tender beef chunks and vegetables. Ready in 5 minutes.</p>
-            <p class="price">€5.50</p>
-        </div>
-        <div class="card">
-            <h3>Carpathian Bograch</h3>
-            <p>Hearty smoked meat and paprika stew designed to restore energy after extreme trekking.</p>
-            <p class="price">€5.50</p>
-        </div>
-        <div class="card">
-            <h3>Buckwheat with Stewed Pork</h3>
-            <p>High-protein, slow-cooked buckwheat meal for camping, road trips, and emergency kits.</p>
-            <p class="price">€5.50</p>
-        </div>
-    </div>
-
-    <div class="info-box" id="features">
-        <h2>Export & Cooperation Conditions (Poland)</h2>
-        <ul>
-            <li><strong>Target Market:</strong> Republic of Poland (Warsaw, Krakow, Zakopane & nationwide delivery via InPost / Allegro).</li>
-            <li><strong>Communication Languages:</strong> Polish (Polski), English, Ukrainian.</li>
-            <li><strong>Key Advantages:</strong> Lightweight soft retort packaging (fits any backpack), heats up with just 50 ml of cold water, 25% more affordable than EU outdoor freeze-dried brands.</li>
-            <li><strong>Cooperation Terms:</strong> Retail packs (from 1 unit) and B2B wholesale boxes (20 units) for outdoor shops and survival stores. Payment via BLIK, Stripe, SEPA.</li>
-        </ul>
-    </div>
-</div>
-
-<div class="container" id="order">
-    <h2 style="text-align:center;">Place an Order or Request Wholesale Catalog</h2>
-    <form onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been received by FieldBite UA.');">
-        <input type="text" placeholder="Your Name or Company" required>
-        <input type="email" placeholder="Email Address" required>
-        <textarea rows="4" placeholder="Specify meals & quantity (e.g., 5x Borscht, 5x Bograch)..." required></textarea>
-        <button type="submit">Send Request</button>
-    </form>
-</div>
-
-<footer>
-    <p>© [Вероніка Стожок], 2026 | Email: info@https://example.com</p>
-    <p><em>Навчальний демонстраційний сайт (Educational Demo Website)</em></p>
-</footer>
-
-</body>
-</html>
+<div class="top-bar">
+    <div>🇺🇦 Direct Export from Ukraine to Poland & EU | HACCP & ISO 22000 Certified</div>
+    <div class="lang-switch">
+        <span>Language:</span>
+        <button class="active" onclick="setLang('en', this)">EN</button>
