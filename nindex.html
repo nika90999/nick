@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FieldBite UA — Tactical Rations & Survival Gear</title>
+<style>
+:root { --bg: #121512; --card: #1b201b; --panel: #232923; --olive: #4b5d36; --olive-l: #657d49; --acc: #e65100; --txt: #f1f3f1; --mut: #a3aba3; --brd: #323a32; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.5; }
+.top-bar { background: #0b0d0b; color: var(--mut); font-size: 0.82rem; padding: 6px 5%; display: flex; justify-content: space-between; border-bottom: 1px solid var(--brd); }
+.lang-switch button { background: transparent; border: 1px solid var(--brd); color: var(--txt); padding: 2px 8px; border-radius: 3px; cursor: pointer; margin-left: 5px; }
+.lang-switch button.active { background: var(--olive); border-color: var(--olive-l); }
+header { background: #121512; border-bottom: 1px solid var(--brd); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+.logo { font-size: 1.4rem; font-weight: 800; color: white; }
+.logo span { color: var(--acc); }
+nav a { color: var(--mut); text-decoration: none; margin: 0 14px; font-weight: 500; }
+nav a:hover { color: white; }
+.cart-btn { background: var(--acc); color: white; border: none; padding: 9px 18px; border-radius: 5px; font-weight: 700; cursor: pointer; }
+.hero { background: linear-gradient(to right, rgba(12,15,12,0.92), rgba(18,22,18,0.65)), url('https://unsplash.com') center/cover; padding: 65px 5%; border-bottom: 1px solid var(--brd); }
+.hero-content { max-width: 680px; }
+.badge-tag { display: inline-block; background: var(--olive); color: #dcedc8; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; margin-bottom: 14px; }
+.hero h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 14px; }
+.hero p { color: #d0d6d0; margin-bottom: 22px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary { background: var(--acc); color: white; padding: 12px 24px; border-radius: 5px; text-decoration: none; font-weight: 700; }
+.btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid var(--brd); color: white; padding: 12px 22px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+.specs-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); background: var(--panel); border-bottom: 1px solid var(--brd); padding: 20px 5%; gap: 20px; }
+.spec-item h4 { color: #a5d6a7; margin-bottom: 4px; }
+.spec-item p { color: var(--mut); font-size: 0.85rem; }
+.container { max-width: 1200px; margin: auto; padding: 40px 5%; }
+.catalog-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px; }
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-btn { background: var(--card); border: 1px solid var(--brd); color: var(--mut); padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; }
+.filter-btn.active, .filter-btn:hover { background: var(--olive); color: white; border-color: var(--olive-l); }
+.search-input { background: var(--card); border: 1px solid var(--brd); color: white; padding: 9px 14px; border-radius: 4px; min-width: 240px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
+.product-card { background: var(--card); border: 1px solid var(--brd); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.product-img-wrap { position: relative; height: 185px; background: #0f120f; }
+.product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.prod-badge { position: absolute; top: 10px; left: 10px; background: rgba(18,21,18,0.9); border: 1px solid var(--olive-l); color: #c5e1a5; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 3px; }
+.product-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+.product-cat { font-size: 0.75rem; text-transform: uppercase; color: var(--mut); margin-bottom: 4px; }
+.product-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+.product-desc { font-size: 0.87rem; color: var(--mut); margin-bottom: 14px; flex-grow: 1; }
+.product-meta { font-size: 0.8rem; color: #a5d6a7; background: var(--panel); padding: 6px 10px; border-radius: 4px; margin-bottom: 14px; }
+.product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--brd); padding-top: 12px; }
+.price { font-size: 1.25rem; font-weight: 800; color: white; }
+.add-btn { background: var(--olive); color: white; border: none; padding: 8px 14px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+.add-btn:hover { background: var(--acc); }
+.b2b-box { background: var(--panel); border: 1px solid var(--brd); border-left: 5px solid var(--acc); border-radius: 8px; padding: 28px; margin-top: 45px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.b2b-box h3 { margin-bottom: 10px; color: white; }
+.b2b-box ul { list-style: none; }
+.b2b-box li { margin-bottom: 8px; color: var(--mut); font-size: 0.9rem; }
+.b2b-box li strong { color: var(--txt); }
+.cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; justify-content: flex-end; z-index: 200; }
+.cart-drawer { background: var(--card); width: 100%; max-width: 410px; height: 100%; padding: 24px; display: flex; flex-direction: column; border-left: 1px solid var(--brd); overflow-y: auto; }
+.cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--brd); padding-bottom: 12px; margin-bottom: 14px; }
+.close-cart { background: transparent; border: none; color: var(--mut); font-size: 1.6rem; cursor: pointer; }
+.cart-items { flex-grow: 1; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--brd); font-size: 0.9rem; }
+.qty-controls button { background: var(--panel); border: 1px solid var(--brd); color: white; width: 26px; height: 26px; cursor: pointer; border-radius: 3px; }
+.checkout-form { border-top: 1px solid var(--brd); padding-top: 14px; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.checkout-form input, .checkout-form select { background: var(--bg); border: 1px solid var(--brd); color: white; padding: 10px; border-radius: 4px; }
+.total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; margin: 8px 0; }
+footer { background: #0b0d0b; border-top: 1px solid var(--brd); color: var(--mut); text-align: center; padding: 26px 5%; margin-top: 50px; font-size: 0.88rem; }
+@media (max-width: 768px) { nav { display: none; } .hero h1 { font-size: 1.8rem; } }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+<div>🇺🇦 Direct Export from Ukraine to Poland & EU | HACCP & ISO 22000 Certified</div>
+<div class="lang-switch">
+<span>Language:</span>
+<button class="active" onclick="setLang('en', this)">EN</button>
+<button onclick="setLang('pl', this)">PL</button>
+</div>
+</div>
+
+<header>
+<div class="logo">FIELD<span>BITE</span> UA</div>
+<nav>
+<a href="#catalog" data-i18n="nav_catalog">Catalog</a>
+<a href="#export" data-i18n="nav_export">Export & B2B</a>
+<a href="#survival" data-i18n="nav_guide">Field Guide</a>
+</nav>
+<button class="cart-btn" onclick="toggleCart()">🛒 <span data-i18n="cart_btn">Cart</span> (<span id="cart-count">0</span>)</button>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<span class="badge-tag" data-i18n="hero_badge">Tactical • Mountain Trekking • Blackout Ready</span>
+<h1 data-i18n="hero_title">Autonomous Rations, Water Purification & Field Survival Gear</h1>
+<p data-i18n="hero_sub">Full-calorie Ukrainian retort meals with flameless heaters, WHO-certified water purification tablets, and ultralight field filters. No fire, gas, or electricity required.</p>
+<div class="hero-actions">
+<a href="#catalog" class="btn-primary" data-i18n="hero_cta">Explore Gear & Rations</a>
+<a href="#export" class="btn-secondary" data-i18n="hero_b2b">B2B Wholesale (Poland)</a>
+</div>
+</div>
+</section>
+
+<section class="specs-strip" id="survival">
+<div class="spec-item"><h4>🔥 Flameless Heating</h4><p>Add 50 ml of cold water to heat a 350g meal to 65°C in 5 minutes without smoke or flame.</p></div>
+<div class="spec-item"><h4>💧 Safe Water Anywhere</h4><p>Purification tablets & 0.1-micron hollow fiber filters remove 99.99% of bacteria and protozoa.</p></div>
+<div class="spec-item"><h4>🛡️ 24-Month Shelf Life</h4><p>High-pressure autoclave sterilization preserves natural meat and nutrients without a fridge.</p></div>
+<div class="spec-item"><h4>🚚 Fast EU Dispatch</h4><p>Fulfillment warehouse in Poland: 1–3 day delivery via InPost Paczkomaty, DHL, or Nova Post.</p></div>
+</section>
+
+<div class="container" id="catalog">
+<div class="catalog-header">
+<div class="filter-bar">
+<button class="filter-btn active" onclick="filterProducts('all', this)">All Equipment (8)</button>
+<button class="filter-btn" onclick="filterProducts('meals', this)">Retort Meals (MRE)</button>
+<button class="filter-btn" onclick="filterProducts('water', this)">Water Purification</button>
+<button class="filter-btn" onclick="filterProducts('gear', this)">Heating & Kits</button>
+</div>
+<input type="text" class="search-input" id="searchInput" placeholder="Search rations, filters, heaters..." onkeyup="renderProducts()">
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+
+<div class="b2b-box" id="export">
+<div>
+<h3>Target Market & Export Conditions</h3>
+<ul>
+<li><strong>Target Country:</strong> Republic of Poland (Warsaw, Krakow, Zakopane, Rzeszów & nationwide).</li>
